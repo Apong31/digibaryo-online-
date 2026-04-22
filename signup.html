@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiBaryo - Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pw-wrap {
+      position: relative;
+      display: block;
+    }
+
+    .pw-wrap input {
+      padding-right: 46px !important;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .pw-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted, #7a90b8);
+      font-size: 1rem;
+      padding: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .pw-eye:hover {
+      color: var(--text, #eef2ff);
+    }
+
+    .pw-strength {
+      margin-top: 6px;
+      display: none;
+    }
+
+    .pw-strength-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border, rgba(255, 255, 255, 0.1));
+      overflow: hidden;
+    }
+
+    .pw-strength-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s, background 0.3s;
+      width: 0%;
+    }
+
+    .pw-strength-label {
+      font-size: 0.68rem;
+      margin-top: 4px;
+      color: var(--text-muted, #7a90b8);
+    }
+  </style>
+</head>
+
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-wrapper">
+
+      <div class="auth-header">
+        <img src="logo.png" alt="DigiBaryo Logo" class="auth-logo">
+        <h1 class="auth-title">Join DigiBaryo</h1>
+        <p class="auth-subtitle">Create your account to get started</p>
+      </div>
+
+      <form id="signupForm" class="auth-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" placeholder="Create a password (min. 6 characters)"
+              autocomplete="new-password" required oninput="checkStrength(this.value)">
+            <button type="button" class="pw-eye" onclick="togglePw()" tabindex="-1">👁️</button>
+          </div>
+          <div class="pw-strength" id="pwStrength">
+            <div class="pw-strength-bar">
+              <div class="pw-strength-fill" id="pwFill"></div>
+            </div>
+            <div class="pw-strength-label" id="pwLabel"></div>
+          </div>
+        </div>
+
+        <button type="button" id="signupBtn" onclick="doSignup()">Create Account</button>
+      </form>
+
+      <div class="auth-links">
+        <p>Already have an account?</p>
+        <a href="login.html">Sign in here</a>
+      </div>
+      <div class="auth-footer">
+        <p>© 2026 DigiBaryo. All rights reserved.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script>
+    /* Eye toggle */
+    function togglePw() {
+      var inp = document.getElementById("password");
+      var btn = document.querySelector(".pw-eye");
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "👁️" : "🙈";
+    }
+
+    /* Password strength */
+    function checkStrength(val) {
+      var el = document.getElementById("pwStrength");
+      var fill = document.getElementById("pwFill");
+      var label = document.getElementById("pwLabel");
+      if (!val) { el.style.display = "none"; return; }
+      el.style.display = "block";
+      var score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      var levels = [
+        { w: "20%", c: "#f5365c", t: "Very Weak" },
+        { w: "40%", c: "#f5a623", t: "Weak" },
+        { w: "60%", c: "#f5a623", t: "Fair" },
+        { w: "80%", c: "#0ecf7c", t: "Strong" },
+        { w: "100%", c: "#0ecf7c", t: "Very Strong" }
+      ];
+      var lvl = levels[Math.min(score, 4)];
+      fill.style.width = lvl.w; fill.style.background = lvl.c;
+      label.textContent = "Strength: " + lvl.t; label.style.color = lvl.c;
+    }
+
+    /* Enter key */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") doSignup();
+    });
+
+    /* Wait for Firebase */
+    function waitForFirebase(cb) {
+      if (window._firebaseReady && typeof window.handleSignup === "function") { cb(); return; }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window._firebaseReady && typeof window.handleSignup === "function") {
+          clearInterval(iv); cb();
+        } else if (tries > 100) {
+          clearInterval(iv);
+          var btn = document.getElementById("signupBtn");
+          if (btn) { btn.disabled = false; btn.textContent = "Create Account"; }
+          alert("Connection error. Please refresh the page.");
+        }
+      }, 100);
+    }
+
+    /* Signup */
+    function doSignup() {
+      var btn = document.getElementById("signupBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      waitForFirebase(function () {
+        handleSignup();
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+        }, 5000);
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiBaryo - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pw-wrap {
+      position: relative;
+      display: block;
+    }
+
+    .pw-wrap input {
+      padding-right: 46px !important;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .pw-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted, #7a90b8);
+      font-size: 1rem;
+      padding: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .pw-eye:hover {
+      color: var(--text, #eef2ff);
+    }
+
+    .login-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: -2px 0 18px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .remember-me input {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+      accent-color: var(--blue-light, #3b82f6);
+    }
+
+    .remember-me span {
+      font-size: 0.78rem;
+      color: var(--text-dim, #7a90b8);
+    }
+
+    .forgot-link {
+      font-size: 0.78rem;
+      color: var(--blue-light, #3b82f6);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .forgot-link:hover {
+      color: var(--text, #eef2ff);
+    }
+  </style>
+</head>
+
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-wrapper">
+
+      <div class="auth-header">
+        <img src="logo.png" alt="DigiBaryo Logo" class="auth-logo">
+        <h1 class="auth-title">DigiBaryo</h1>
+        <p class="auth-subtitle">Community Management System</p>
+      </div>
+
+      <form id="loginForm" class="auth-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"
+              required>
+            <button type="button" class="pw-eye" onclick="togglePw()" tabindex="-1">👁️</button>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe">
+            <span>Remember me</span>
+          </label>
+          <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="button" id="loginBtn" onclick="doLogin()">Sign In</button>
+      </form>
+
+      <div class="auth-links">
+        <p>Don't have an account?</p>
+        <a href="signup.html">Create a new account</a>
+      </div>
+      <div class="auth-footer">
+        <p>© 2026 DigiBaryo. All rights reserved.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script>
+    /* Pre-fill remembered email */
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        var saved = localStorage.getItem("digibaryo_remember");
+        if (saved) {
+          var d = JSON.parse(saved);
+          if (d.email) {
+            document.getElementById("email").value = d.email;
+            document.getElementById("rememberMe").checked = true;
+          }
+        }
+      } catch (e) { }
+    });
+
+    /* Eye toggle */
+    function togglePw() {
+      var inp = document.getElementById("password");
+      var btn = document.querySelector(".pw-eye");
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "👁️" : "🙈";
+    }
+
+    /* Enter key */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") doLogin();
+    });
+
+    /* Wait for Firebase */
+    function waitForFirebase(cb) {
+      if (window._firebaseReady && typeof window.handleLogin === "function") { cb(); return; }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window._firebaseReady && typeof window.handleLogin === "function") {
+          clearInterval(iv); cb();
+        } else if (tries > 100) {
+          clearInterval(iv);
+          var btn = document.getElementById("loginBtn");
+          if (btn) { btn.disabled = false; btn.textContent = "Sign In"; }
+          alert("Connection error. Please refresh the page and try again.");
+        }
+      }, 100);
+    }
+
+    /* Login */
+    function doLogin() {
+      var email = document.getElementById("email").value.trim();
+      var remember = document.getElementById("rememberMe").checked;
+
+      if (remember && email) {
+        localStorage.setItem("digibaryo_remember", JSON.stringify({ email: email }));
+      } else {
+        localStorage.removeItem("digibaryo_remember");
+      }
+
+      var btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      waitForFirebase(function () {
+        handleLogin();
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = "Sign In";
+        }, 5000);
+      });
+    }
+  </script>
+</body>
+
+</html>

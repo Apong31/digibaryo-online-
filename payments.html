@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiBaryo - Payments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <img src="logo.png" alt="DigiBaryo Logo" class="sidebar-logo">
+          <div>
+            <h2>DigiBaryo</h2>
+            <p class="subtitle">Community System v1.0</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><span class="section-label">MAIN</span><a href="admin-dashboard.html">📊 Dashboard</a>
+        </div>
+        <div class="nav-section"><span class="section-label">MANAGEMENT</span><a href="residents.html">👥
+            Residents</a><a href="officials.html">👔 Officials & Staff</a></div>
+        <div class="nav-section"><span class="section-label">SERVICES</span><a href="documents.html">📋 Document
+            Requests</a><a href="blotter.html">🚨 Blotter Reports</a><a href="announcements.html">📢 Announcements</a><a
+            href="payments.html" class="active">💳 Payments</a></div>
+        <div class="nav-section"><span class="section-label">SYSTEM</span><a href="users.html">👤 User Management</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="user-info">
+            <p class="user-name" id="sidebarName">Administrator</p>
+            <p class="user-role">System Administrator</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </div>
+    <div class="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1>💳 Payments</h1>
+          <p>Review and manage resident payment submissions</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+        <div class="stat-item"><span class="stat-number" id="pay-total">—</span><span class="stat-label">Total
+            Payments</span></div>
+        <div class="stat-item"><span class="stat-number" id="pay-pending">—</span><span class="stat-label">Pending
+            Review</span></div>
+        <div class="stat-item"><span class="stat-number" id="pay-approved">—</span><span
+            class="stat-label">Approved</span></div>
+        <div class="stat-item"><span class="stat-number" id="pay-revenue">—</span><span class="stat-label">Total
+            Revenue</span></div>
+      </div>
+      <div class="filters-section">
+        <div class="search-box">
+          <input type="text" id="paySearch" placeholder="Search payments..." class="search-input"
+            oninput="filterPays()">
+          <button class="search-btn">🔍</button>
+        </div>
+        <div class="filter-options">
+          <select class="filter-select" id="payFilterStatus" onchange="filterPays()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>REF #</th>
+              <th>RESIDENT</th>
+              <th>TYPE</th>
+              <th>AMOUNT</th>
+              <th>METHOD</th>
+              <th>DATE</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="paysBody">
+            <tr>
+              <td colspan="8" style="text-align:center;padding:30px;color:var(--text-muted);">⏳ Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <div class="nav-items">
+      <a href="admin-dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <a href="residents.html" class="nav-item"><span class="icon">👥</span>Residents</a>
+      <a href="documents.html" class="nav-item"><span class="icon">📋</span>Docs</a>
+      <a href="blotter.html" class="nav-item"><span class="icon">🚨</span>Blotter</a>
+      <a href="announcements.html" class="nav-item"><span class="icon">📢</span>News</a>
+    </div>
+  </nav>
+  <script>
+    function toggleSidebar() {
+      document.querySelector(".sidebar").classList.contains("open") ? closeSidebar() : openSidebar();
+    }
+    function openSidebar() {
+      document.querySelector(".sidebar").classList.add("open");
+      document.getElementById("sidebarOverlay").classList.add("visible");
+      document.getElementById("menuBtn").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeSidebar() {
+      document.querySelector(".sidebar").classList.remove("open");
+      document.getElementById("sidebarOverlay").classList.remove("visible");
+      document.getElementById("menuBtn").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".sidebar-nav a").forEach(function (a) {
+        a.addEventListener("click", function () { if (window.innerWidth <= 768) closeSidebar(); });
+      });
+    });
+  </script>
+  <script type="module" src="firebase.js"></script>
+  <script>
+    // Poll until firebase.js globals are ready (more reliable than event-based)
+    function waitForFirebase(cb) {
+      if (window._firebaseReady && typeof getCurrentUser === "function") { cb(); return; }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window._firebaseReady && typeof getCurrentUser === "function") {
+          clearInterval(iv); cb();
+        } else if (tries > 100) {
+          clearInterval(iv);
+          console.error("Firebase failed to load");
+        }
+      }, 100);
+    }
+    waitForFirebase(function () {
+      var user = getCurrentUser();
+      if (!user) { window.location.href = "login.html"; return; }
+      if (user.role !== "admin") { window.location.href = "user-dashboard.html"; return; }
+      document.getElementById("sidebarName").textContent = user.name;
+      document.getElementById("sidebarAvatar").textContent =
+        user.name.split(" ").map(function (n) { return n[0]; }).join("").toUpperCase();
+      if (typeof pageInit === "function") pageInit();
+    });
+  </script>
+  <script>
+
+    var allPays = [];
+
+    function pageInit() { loadPays(); }
+
+    async function loadPays() {
+      allPays = await getPayments();
+      var approved = allPays.filter(function (p) { return p.status === "approved"; });
+      document.getElementById("pay-total").textContent = allPays.length;
+      document.getElementById("pay-pending").textContent = allPays.filter(function (p) { return p.status === "pending"; }).length;
+      document.getElementById("pay-approved").textContent = approved.length;
+      var revenue = approved.reduce(function (s, p) { return s + parseFloat(p.amount || 0); }, 0);
+      document.getElementById("pay-revenue").textContent = "\u20B1" + revenue.toLocaleString("en-PH", { minimumFractionDigits: 2 });
+      renderPays(allPays);
+    }
+
+    function renderPays(data) {
+      var tbody = document.getElementById("paysBody");
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-muted);">No payments yet</td></tr>';
+        return;
+      }
+      var sorted = data.slice().sort(function (a, b) { return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0); });
+      var rows = "";
+      for (var i = 0; i < sorted.length; i++) {
+        var p = sorted[i];
+        var date = p.createdAt && p.createdAt.toDate ? p.createdAt.toDate().toLocaleDateString("en-PH") : "—";
+        var st = p.status || "pending";
+        var actions = st === "pending"
+          ? "<button onclick=\"approvePayment('" + p.id + "')\" style='background:rgba(14,207,124,0.1);border:1px solid rgba(14,207,124,0.25);color:#0ecf7c;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;margin-right:4px;'>✅ Approve</button>" +
+          "<button onclick=\"rejectPayment('" + p.id + "')\" style='background:rgba(245,54,92,0.1);border:1px solid rgba(245,54,92,0.2);color:#f5365c;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>❌ Reject</button>"
+          : "—";
+        rows += "<tr>" +
+          "<td style='font-size:0.7rem;color:var(--text-muted)'>" + (p.id && p.id.slice(0, 12) || "—") + "</td>" +
+          "<td>" + (p.userName || "—") + "</td>" +
+          "<td>" + (p.type || "—") + "</td>" +
+          "<td style='color:#0ecf7c;font-weight:700;'>\u20B1" + parseFloat(p.amount || 0).toLocaleString() + "</td>" +
+          "<td>" + (p.method || "—") + "</td>" +
+          "<td>" + date + "</td>" +
+          "<td><span class='status-badge " + st + "'>● " + st.charAt(0).toUpperCase() + st.slice(1) + "</span></td>" +
+          "<td>" + actions + "</td>" +
+          "</tr>";
+      }
+      tbody.innerHTML = rows;
+    }
+
+    function filterPays() {
+      var q = document.getElementById("paySearch").value.toLowerCase();
+      var status = document.getElementById("payFilterStatus").value;
+      renderPays(allPays.filter(function (p) {
+        return (!q || (p.type || "").toLowerCase().includes(q) || (p.userName || "").toLowerCase().includes(q)) &&
+          (!status || p.status === status);
+      }));
+    }
+
+    async function approvePayment(id) {
+      await updatePaymentStatus(id, "approved");
+      showNotification("Payment approved!", "success");
+      loadPays();
+    }
+
+    async function rejectPayment(id) {
+      if (!confirm("Reject this payment?")) return;
+      await updatePaymentStatus(id, "rejected");
+      showNotification("Payment rejected", "info");
+      loadPays();
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DigiBaryo - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <div style="display: flex; align-items: center; justify-content: center; height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div style="text-align: center;">
+      <h1 style="color: white; margin-bottom: 20px;">Directing you to your dashboard...</h1>
+      <p style="color: rgba(255,255,255,0.8); font-size: 16px;">Please wait...</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const currentUser = getCurrentUser();
+      
+      // Initialize data first
+      initializeData();
+
+      // Check if user is logged in
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Redirect based on role
+      if (currentUser.role === 'admin') {
+        window.location.href = "admin-dashboard.html";
+      } else {
+        window.location.href = "user-dashboard.html";
+      }
+    });
+  </script>
+</body>
+</html>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <img src="logo.png" alt="DigiBaryo Logo" class="sidebar-logo">
+          <div>
+            <h2>DigiBaryo</h2>
+            <p class="subtitle">Community System v1.0</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span class="section-label">MAIN</span>
+          <a href="dashboard.html" class="active">Dashboard</a>
+        </div>
+
+        <div class="nav-section">
+          <span class="section-label">MANAGEMENT</span>
+          <a href="residents.html">👥 Residents</a>
+          <a href="officials.html">👔 Officials & Staff</a>
+        </div>
+
+        <div class="nav-section">
+          <span class="section-label">SERVICES</span>
+          <a href="documents.html">📋 Document Requests</a>
+          <a href="blotter.html">🚨 Blotter Reports</a>
+          <a href="announcements.html">📢 Announcements</a>
+        </div>
+
+        <div class="nav-section">
+          <span class="section-label">SYSTEM</span>
+          <a href="users.html">👤 User Management</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">S</div>
+          <div class="user-info">
+            <p class="user-name">System Administrator</p>
+            <p class="user-role">System Administrator</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Header with Welcome Message -->
+      <div class="welcome-header">
+        <div>
+          <h1>Good Afternoon, Paul! 👋</h1>
+          <p class="date-info">Saturday, March 7, 2026 | Barangay General Malvar Community System</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn">🔔</button>
+          <button class="icon-btn">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Statistics Cards Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-content">
+            <p class="stat-number" id="residents-count">5</p>
+            <p class="stat-label">Active Residents</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👔</div>
+          <div class="stat-content">
+            <p class="stat-number" id="officials-count">9</p>
+            <p class="stat-label">Active Officials</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div class="stat-content">
+            <p class="stat-number" id="documents-count">3</p>
+            <p class="stat-label">Pending Requests</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🚨</div>
+          <div class="stat-content">
+            <p class="stat-number" id="blotters-count">1</p>
+            <p class="stat-label">Active Blotters</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📢</div>
+          <div class="stat-content">
+            <p class="stat-number" id="announcements-count">3</p>
+            <p class="stat-label">Announcements</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📁</div>
+          <div class="stat-content">
+            <p class="stat-number" id="total-docs">4</p>
+            <p class="stat-label">Total Doc Requests</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts and Actions Section -->
+      <div class="content-grid">
+        <!-- Chart Section -->
+        <div class="chart-section">
+          <h3>Resident Registration (2026)</h3>
+          <canvas id="registrationChart" style="max-height: 300px;"></canvas>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="quick-actions">
+          <h3>⚡ Quick Actions</h3>
+          <button class="action-btn primary">👤 Add Resident</button>
+          <button class="action-btn success">📋 New Doc Request</button>
+          <button class="action-btn info">📢 Create Announcement</button>
+          <button class="action-btn warning">🚨 Report Blotter</button>
+        </div>
+      </div>
+
+      <!-- Pending Document Requests Section -->
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h3>📋 Pending Doc Requests</h3>
+          <a href="documents.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>NO.</th>
+                <th>RESIDENT</th>
+                <th>TYPE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="pending-docs-table">
+              <tr>
+                <td>REQ-2026-004</td>
+                <td>Roberto Torres</td>
+                <td>Business Permit Clearance</td>
+                <td><span class="status-badge pending">● Pending</span></td>
+              </tr>
+              <tr>
+                <td>REQ-2024-002</td>
+                <td>Maria Santos</td>
+                <td>Certificate of Residency</td>
+                <td><span class="status-badge processing">● Processing</span></td>
+              </tr>
+              <tr>
+                <td>REQ-2024-003</td>
+                <td>Pedro Lim</td>
+                <td>Certificate of Indigency</td>
+                <td><span class="status-badge pending">● Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Blotters Section -->
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h3>🚨 Recent Blotters</h3>
+          <a href="blotter.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>NO.</th>
+                <th>TYPE</th>
+                <th>DATE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="recent-blotters-table">
+              <tr>
+                <td>BLT-2024-001</td>
+                <td>Noise Complaint</td>
+                <td>Nov 15</td>
+                <td><span class="status-badge active">● For Mediation</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Latest Announcements Section -->
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h3>📢 Latest Announcements</h3>
+          <a href="announcements.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="announcements-grid" id="announcements-showcase">
+          <div class="announcement-card">
+            <div class="announcement-tag general">General</div>
+            <div class="announcement-tag-important important">Important</div>
+            <h4>Barangay Assembly Meeting</h4>
+            <p>All residents are invited to attend the Quarterly Barangay Assembly on December 15, 2026 at 2:00 PM at the Barangay Hall...</p>
+            <span class="announcement-date">Mar 4, 2026</span>
+          </div>
+          <div class="announcement-card">
+            <div class="announcement-tag health">Health</div>
+            <div class="announcement-tag-important important">Important</div>
+            <h4>Free Medical Mission</h4>
+            <p>The Barangay Health Center will conduct a Free Medical and Dental Mission on December 20, 2026. Bring your Barangay ID a...</p>
+            <span class="announcement-date">Mar 4, 2026</span>
+          </div>
+          <div class="announcement-card">
+            <div class="announcement-tag general">General</div>
+            <div class="announcement-tag-important important">Important</div>
+            <h4>Calamity Cash Distribution of Bagyong tino</h4>
+            <p>Distribution of cash for qualified partially damage and Totally damage beneficiaries on March 10, 2026. Please bring you...</p>
+            <span class="announcement-date">Mar 4, 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const ctx = document.getElementById("registrationChart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["January", "February", "March", "April", "May"],
+          datasets: [{
+            label: "New Registrations",
+            data: [4, 3, 5, 2, 3],
+            backgroundColor: "#2c5aa0",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 5,
+              ticks: {
+                stepSize: 1
+              }
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

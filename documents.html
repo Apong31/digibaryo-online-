@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiBaryo - Document Requests</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <img src="logo.png" alt="DigiBaryo Logo" class="sidebar-logo">
+          <div>
+            <h2>DigiBaryo</h2>
+            <p class="subtitle">Community System v1.0</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><span class="section-label">MAIN</span><a href="admin-dashboard.html">📊 Dashboard</a>
+        </div>
+        <div class="nav-section"><span class="section-label">MANAGEMENT</span><a href="residents.html">👥
+            Residents</a><a href="officials.html">👔 Officials & Staff</a></div>
+        <div class="nav-section"><span class="section-label">SERVICES</span><a href="documents.html" class="active">📋
+            Document Requests</a><a href="blotter.html">🚨 Blotter Reports</a><a href="announcements.html">📢
+            Announcements</a><a href="payments.html">💳 Payments</a></div>
+        <div class="nav-section"><span class="section-label">SYSTEM</span><a href="users.html">👤 User Management</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="user-info">
+            <p class="user-name" id="sidebarName">Administrator</p>
+            <p class="user-role">System Administrator</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </div>
+    <div class="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1>📋 Document Requests</h1>
+          <p>Manage and process barangay document requests</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+        <div class="stat-item"><span class="stat-number" id="doc-pending">—</span><span
+            class="stat-label">Pending</span></div>
+        <div class="stat-item"><span class="stat-number" id="doc-processing">—</span><span
+            class="stat-label">Processing</span></div>
+        <div class="stat-item"><span class="stat-number" id="doc-completed">—</span><span
+            class="stat-label">Completed</span></div>
+        <div class="stat-item"><span class="stat-number" id="doc-cancelled">—</span><span
+            class="stat-label">Cancelled</span></div>
+      </div>
+      <div class="filters-section">
+        <div class="search-box">
+          <input type="text" id="docSearch" placeholder="Search by name or type..." class="search-input"
+            oninput="filterDocs()">
+          <button class="search-btn">🔍</button>
+        </div>
+        <div class="filter-options">
+          <select class="filter-select" id="docFilterStatus" onchange="filterDocs()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>RESIDENT</th>
+              <th>TYPE</th>
+              <th>PURPOSE</th>
+              <th>DATE</th>
+              <th>STATUS</th>
+              <th>UPDATE</th>
+              <th>PRINT</th>
+            </tr>
+          </thead>
+          <tbody id="docsBody">
+            <tr>
+              <td colspan="7" style="text-align:center;padding:30px;color:var(--text-muted);">⏳ Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <div class="nav-items">
+      <a href="admin-dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <a href="residents.html" class="nav-item"><span class="icon">👥</span>Residents</a>
+      <a href="documents.html" class="nav-item"><span class="icon">📋</span>Docs</a>
+      <a href="blotter.html" class="nav-item"><span class="icon">🚨</span>Blotter</a>
+      <a href="announcements.html" class="nav-item"><span class="icon">📢</span>News</a>
+    </div>
+  </nav>
+  <script>
+    function toggleSidebar() {
+      document.querySelector(".sidebar").classList.contains("open") ? closeSidebar() : openSidebar();
+    }
+    function openSidebar() {
+      document.querySelector(".sidebar").classList.add("open");
+      document.getElementById("sidebarOverlay").classList.add("visible");
+      document.getElementById("menuBtn").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeSidebar() {
+      document.querySelector(".sidebar").classList.remove("open");
+      document.getElementById("sidebarOverlay").classList.remove("visible");
+      document.getElementById("menuBtn").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".sidebar-nav a").forEach(function (a) {
+        a.addEventListener("click", function () { if (window.innerWidth <= 768) closeSidebar(); });
+      });
+    });
+  </script>
+  <script type="module" src="firebase.js"></script>
+  <script>
+    // Poll until firebase.js globals are ready (more reliable than event-based)
+    function waitForFirebase(cb) {
+      if (window._firebaseReady && typeof getCurrentUser === "function") { cb(); return; }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window._firebaseReady && typeof getCurrentUser === "function") {
+          clearInterval(iv); cb();
+        } else if (tries > 100) {
+          clearInterval(iv);
+          console.error("Firebase failed to load");
+        }
+      }, 100);
+    }
+    waitForFirebase(function () {
+      var user = getCurrentUser();
+      if (!user) { window.location.href = "login.html"; return; }
+      if (user.role !== "admin") { window.location.href = "user-dashboard.html"; return; }
+      document.getElementById("sidebarName").textContent = user.name;
+      document.getElementById("sidebarAvatar").textContent =
+        user.name.split(" ").map(function (n) { return n[0]; }).join("").toUpperCase();
+      if (typeof pageInit === "function") pageInit();
+    });
+  </script>
+  <script>
+
+    var allDocs = [];
+
+    function pageInit() { loadDocs(); }
+
+    async function loadDocs() {
+      allDocs = await getDocuments();
+      document.getElementById("doc-pending").textContent = allDocs.filter(function (d) { return d.status === "pending"; }).length;
+      document.getElementById("doc-processing").textContent = allDocs.filter(function (d) { return d.status === "processing"; }).length;
+      document.getElementById("doc-completed").textContent = allDocs.filter(function (d) { return d.status === "completed"; }).length;
+      document.getElementById("doc-cancelled").textContent = allDocs.filter(function (d) { return d.status === "cancelled"; }).length;
+      renderDocs(allDocs);
+    }
+
+    function renderDocs(data) {
+      var tbody = document.getElementById("docsBody");
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text-muted);">No document requests found</td></tr>';
+        return;
+      }
+      var sorted = data.slice().sort(function (a, b) { return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0); });
+      var rows = "";
+      for (var i = 0; i < sorted.length; i++) {
+        var d = sorted[i];
+        var date = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleDateString("en-PH") : "—";
+        var st = d.status || "pending";
+        rows += "<tr>" +
+          "<td style='font-size:0.7rem;color:var(--text-muted)'>" + (d.requestId || (d.id && d.id.slice(0, 10)) || "—") + "</td>" +
+          "<td>" + (d.residentName || "—") + "</td>" +
+          "<td>" + (d.documentType || "—") + "</td>" +
+          "<td>" + (d.purpose || "—") + "</td>" +
+          "<td>" + date + "</td>" +
+          "<td><span class='status-badge " + st + "'>● " + st + "</span></td>" +
+          "<td><select onchange=\"updateDocStatus('" + d.id + "',this.value)\" style='background:var(--surface);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>" +
+          "<option value=''>Change status</option>" +
+          "<option value='pending'>Pending</option>" +
+          "<option value='processing'>Processing</option>" +
+          "<option value='completed'>Completed</option>" +
+          "<option value='cancelled'>Cancelled</option>" +
+          "</select></td>" +
+          "<td><button onclick=\"printDocById('" + d.id + "')\" style='background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#3b82f6;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>🖨️ Print</button></td>" +
+          "</tr>";
+      }
+      tbody.innerHTML = rows;
+    }
+
+    function filterDocs() {
+      var q = document.getElementById("docSearch").value.toLowerCase();
+      var status = document.getElementById("docFilterStatus").value;
+      renderDocs(allDocs.filter(function (d) {
+        return (!q || (d.residentName || "").toLowerCase().includes(q) || (d.documentType || "").toLowerCase().includes(q)) &&
+          (!status || d.status === status);
+      }));
+    }
+
+    async function updateDocStatus(id, status) {
+      if (!status) return;
+      await updateDocumentStatus(id, status);
+      showNotification("Status updated to " + status, "success");
+      loadDocs();
+    }
+
+    async function printDocById(id) {
+      var d = allDocs.find(function (x) { return x.id === id; });
+      if (d) printDocument(d);
+    }
+  </script>
+</body>
+
+</html>

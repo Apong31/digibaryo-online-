@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiBaryo - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+
+<body>
+  <div class="dashboard">
+    <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <img src="logo.png" alt="DigiBaryo Logo" class="sidebar-logo">
+          <div>
+            <h2>DigiBaryo</h2>
+            <p class="subtitle">Community System v1.0</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span class="section-label">MAIN</span>
+          <a href="admin-dashboard.html" class="active">📊 Dashboard</a>
+        </div>
+        <div class="nav-section">
+          <span class="section-label">MANAGEMENT</span>
+          <a href="residents.html">👥 Residents</a>
+          <a href="officials.html">👔 Officials & Staff</a>
+        </div>
+        <div class="nav-section">
+          <span class="section-label">SERVICES</span>
+          <a href="documents.html">📋 Document Requests</a>
+          <a href="blotter.html">🚨 Blotter Reports</a>
+          <a href="announcements.html">📢 Announcements</a>
+          <a href="payments.html">💳 Payments</a>
+        </div>
+        <div class="nav-section">
+          <span class="section-label">SYSTEM</span>
+          <a href="users.html">👤 User Management</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="user-info">
+            <p class="user-name" id="sidebarName">Administrator</p>
+            <p class="user-role">System Administrator</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <div class="welcome-header">
+        <div>
+          <h1 id="welcomeMsg">Good day! 👋</h1>
+          <p>Welcome to DigiBaryo — your barangay at your fingertips</p>
+          <span class="hero-date" id="heroDate">Loading...</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Notifications">🔔</button>
+          <button class="icon-btn" title="Settings">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-content">
+            <p class="stat-number" id="residents-count">—</p>
+            <p class="stat-label">Active Residents</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👔</div>
+          <div class="stat-content">
+            <p class="stat-number" id="officials-count">—</p>
+            <p class="stat-label">Active Officials</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div class="stat-content">
+            <p class="stat-number" id="documents-count">—</p>
+            <p class="stat-label">Pending Requests</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚨</div>
+          <div class="stat-content">
+            <p class="stat-number" id="blotters-count">—</p>
+            <p class="stat-label">Active Blotters</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📢</div>
+          <div class="stat-content">
+            <p class="stat-number" id="announcements-count">—</p>
+            <p class="stat-label">Announcements</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💳</div>
+          <div class="stat-content">
+            <p class="stat-number" id="payments-count">—</p>
+            <p class="stat-label">Pending Payments</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + Quick Actions -->
+      <div class="content-grid">
+        <div class="chart-section">
+          <h3>📊 Document Requests Overview</h3>
+          <canvas id="registrationChart" style="max-height:300px;"></canvas>
+        </div>
+        <div class="quick-actions">
+          <h3>⚡ Quick Actions</h3>
+          <button class="action-btn primary" onclick="window.location.href='residents.html'">👤 Add Resident</button>
+          <button class="action-btn success" onclick="window.location.href='documents.html'">📋 Doc Requests</button>
+          <button class="action-btn info" onclick="window.location.href='announcements.html'">📢 Announcements</button>
+          <button class="action-btn warning" onclick="window.location.href='blotter.html'">🚨 Blotter Reports</button>
+          <button class="action-btn" onclick="window.location.href='payments.html'"
+            style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);">💳 Payments</button>
+        </div>
+      </div>
+
+      <!-- Pending Documents -->
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h3>📋 Pending Doc Requests</h3>
+          <a href="documents.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>RESIDENT</th>
+                <th>TYPE</th>
+                <th>DATE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="pending-docs-table">
+              <tr>
+                <td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">⏳ Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Blotters -->
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h3>🚨 Recent Blotters</h3>
+          <a href="blotter.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>TITLE</th>
+                <th>TYPE</th>
+                <th>DATE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="recent-blotters-table">
+              <tr>
+                <td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">⏳ Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h3>📢 Latest Announcements</h3>
+          <a href="announcements.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="announcements-grid" id="announcements-showcase">
+          <div style="text-align:center;color:var(--text-muted);padding:30px;grid-column:1/-1;">⏳ Loading...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <div class="nav-items">
+      <a href="admin-dashboard.html" class="nav-item active"><span class="icon">📊</span>Dashboard</a>
+      <a href="residents.html" class="nav-item"><span class="icon">👥</span>Residents</a>
+      <a href="documents.html" class="nav-item"><span class="icon">📋</span>Docs</a>
+      <a href="blotter.html" class="nav-item"><span class="icon">🚨</span>Blotter</a>
+      <a href="announcements.html" class="nav-item"><span class="icon">📢</span>News</a>
+    </div>
+  </nav>
+
+  <!-- Sidebar toggle (plain script) -->
+  <script>
+    function toggleSidebar() {
+      const s = document.querySelector(".sidebar");
+      s.classList.contains("open") ? closeSidebar() : openSidebar();
+    }
+    function openSidebar() {
+      document.querySelector(".sidebar").classList.add("open");
+      document.getElementById("sidebarOverlay").classList.add("visible");
+      document.getElementById("menuBtn").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeSidebar() {
+      document.querySelector(".sidebar").classList.remove("open");
+      document.getElementById("sidebarOverlay").classList.remove("visible");
+      document.getElementById("menuBtn").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".sidebar-nav a").forEach(a => {
+        a.addEventListener("click", () => { if (window.innerWidth <= 768) closeSidebar(); });
+      });
+    });
+  </script>
+
+  <!-- Firebase -->
+  <script type="module" src="firebase.js"></script>
+
+  <!-- Dashboard Logic -->
+  <script>
+    // Poll until firebase.js globals are ready (more reliable than event-based)
+    function waitForFirebase(cb) {
+      if (window._firebaseReady && typeof getCurrentUser === "function") { cb(); return; }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window._firebaseReady && typeof getCurrentUser === "function") {
+          clearInterval(iv); cb();
+        } else if (tries > 100) {
+          clearInterval(iv);
+          console.error("Firebase failed to load after 10 seconds");
+        }
+      }, 100);
+    }
+
+    waitForFirebase(function () {
+      var user = getCurrentUser();
+      if (!user) { window.location.href = "login.html"; return; }
+      if (user.role !== "admin") { window.location.href = "user-dashboard.html"; return; }
+
+      // Greeting
+      var hour = new Date().getHours();
+      var greet = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+      document.getElementById("welcomeMsg").textContent = greet + ", " + user.name.split(" ")[0] + "! 👋";
+      document.getElementById("heroDate").textContent =
+        new Date().toLocaleDateString("en-PH", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) +
+        " | Barangay General Malvar";
+
+      // Sidebar
+      document.getElementById("sidebarName").textContent = user.name;
+      document.getElementById("sidebarAvatar").textContent =
+        user.name.split(" ").map(function (n) { return n[0]; }).join("").toUpperCase();
+
+      // Load all data
+      Promise.all([
+        getResidents(),
+        getData("officials"),
+        getDocuments(),
+        getBlotters(),
+        getAnnouncements(),
+        getPayments()
+      ]).then(function (results) {
+        var residents = results[0];
+        var officials = results[1];
+        var documents = results[2];
+        var blotters = results[3];
+        var announcements = results[4];
+        var payments = results[5];
+
+        // ── Stats ──
+        document.getElementById("residents-count").textContent =
+          residents.filter(function (r) { return r.status === "active"; }).length;
+        document.getElementById("officials-count").textContent =
+          officials.filter(function (o) { return o.status === "active"; }).length;
+        document.getElementById("documents-count").textContent =
+          documents.filter(function (d) { return d.status === "pending"; }).length;
+        document.getElementById("blotters-count").textContent =
+          blotters.filter(function (b) { return b.status !== "resolved" && b.status !== "dismissed"; }).length;
+        document.getElementById("announcements-count").textContent =
+          announcements.filter(function (a) { return a.status === "active"; }).length;
+        document.getElementById("payments-count").textContent =
+          payments.filter(function (p) { return p.status === "pending"; }).length;
+
+        // ── Pending Docs Table ──
+        var pending = documents
+          .filter(function (d) { return d.status === "pending" || d.status === "processing"; })
+          .slice(0, 5);
+        var docsBody = document.getElementById("pending-docs-table");
+        if (!pending.length) {
+          docsBody.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--text-muted);padding:20px;'>No pending requests 🎉</td></tr>";
+        } else {
+          var rows = "";
+          for (var i = 0; i < pending.length; i++) {
+            var d = pending[i];
+            var date = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleDateString("en-PH") : "—";
+            var st = d.status || "pending";
+            rows += "<tr>" +
+              "<td style='font-size:0.72rem;color:var(--text-muted)'>" + (d.requestId || (d.id && d.id.slice(0, 10)) || "—") + "</td>" +
+              "<td>" + (d.residentName || "—") + "</td>" +
+              "<td>" + (d.documentType || "—") + "</td>" +
+              "<td>" + date + "</td>" +
+              "<td><span class='status-badge " + st + "'>● " + st.charAt(0).toUpperCase() + st.slice(1) + "</span></td>" +
+              "</tr>";
+          }
+          docsBody.innerHTML = rows;
+        }
+
+        // ── Recent Blotters Table ──
+        var recentBlots = blotters.slice().sort(function (a, b) {
+          return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0);
+        }).slice(0, 5);
+        var blotsBody = document.getElementById("recent-blotters-table");
+        if (!recentBlots.length) {
+          blotsBody.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--text-muted);padding:20px;'>No blotter reports yet</td></tr>";
+        } else {
+          var brows = "";
+          for (var j = 0; j < recentBlots.length; j++) {
+            var b = recentBlots[j];
+            var bdate = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().toLocaleDateString("en-PH") : "—";
+            var bst = b.status || "pending";
+            brows += "<tr>" +
+              "<td style='font-size:0.72rem;color:var(--text-muted)'>" + (b.blotterId || (b.id && b.id.slice(0, 10)) || "—") + "</td>" +
+              "<td>" + (b.title || "—") + "</td>" +
+              "<td>" + (b.type || "—") + "</td>" +
+              "<td>" + bdate + "</td>" +
+              "<td><span class='status-badge " + bst + "'>● " + bst.charAt(0).toUpperCase() + bst.slice(1) + "</span></td>" +
+              "</tr>";
+          }
+          blotsBody.innerHTML = brows;
+        }
+
+        // ── Announcements Grid ──
+        var activeAnns = announcements.filter(function (a) { return a.status === "active"; }).slice(0, 3);
+        var annGrid = document.getElementById("announcements-showcase");
+        if (!activeAnns.length) {
+          annGrid.innerHTML = "<div style='text-align:center;color:var(--text-muted);padding:30px;grid-column:1/-1;'>No announcements yet</div>";
+        } else {
+          var ahtml = "";
+          for (var k = 0; k < activeAnns.length; k++) {
+            var a = activeAnns[k];
+            var cat = a.category || "general";
+            var adate = a.createdAt && a.createdAt.toDate
+              ? a.createdAt.toDate().toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" })
+              : "—";
+            ahtml += "<div class='announcement-card'>" +
+              "<div class='announcement-tag " + cat + "'>" + cat.charAt(0).toUpperCase() + cat.slice(1) + "</div>" +
+              "<h4>" + (a.title || "—") + "</h4>" +
+              "<p>" + (a.content || "").substring(0, 100) + "...</p>" +
+              "<span class='announcement-date'>" + adate + "</span>" +
+              "</div>";
+          }
+          annGrid.innerHTML = ahtml;
+        }
+
+        // ── Chart ──
+        var chartTry = setInterval(function () {
+          if (!window.Chart) return;
+          clearInterval(chartTry);
+          var ctx = document.getElementById("registrationChart").getContext("2d");
+          new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels: ["Pending", "Processing", "Completed", "Cancelled"],
+              datasets: [{
+                label: "Requests",
+                data: [
+                  documents.filter(function (d) { return d.status === "pending"; }).length,
+                  documents.filter(function (d) { return d.status === "processing"; }).length,
+                  documents.filter(function (d) { return d.status === "completed"; }).length,
+                  documents.filter(function (d) { return d.status === "cancelled"; }).length
+                ],
+                backgroundColor: ["#f5a623", "#3b82f6", "#0ecf7c", "#f5365c"],
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+          });
+        }, 100);
+
+      }).catch(function (err) {
+        console.error("Dashboard error:", err);
+        showNotification("Failed to load dashboard data. Check console.", "error");
+      });
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiBaryo - Residents</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <img src="logo.png" alt="DigiBaryo Logo" class="sidebar-logo">
+          <div>
+            <h2>DigiBaryo</h2>
+            <p class="subtitle">Community System v1.0</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><span class="section-label">MAIN</span><a href="admin-dashboard.html">📊 Dashboard</a>
+        </div>
+        <div class="nav-section"><span class="section-label">MANAGEMENT</span><a href="residents.html" class="active">👥
+            Residents</a><a href="officials.html">👔 Officials & Staff</a></div>
+        <div class="nav-section"><span class="section-label">SERVICES</span><a href="documents.html">📋 Document
+            Requests</a><a href="blotter.html">🚨 Blotter Reports</a><a href="announcements.html">📢 Announcements</a><a
+            href="payments.html">💳 Payments</a></div>
+        <div class="nav-section"><span class="section-label">SYSTEM</span><a href="users.html">👤 User Management</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="user-info">
+            <p class="user-name" id="sidebarName">Administrator</p>
+            <p class="user-role">System Administrator</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </div>
+    <div class="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1>👥 Residents Management</h1>
+          <p>Manage barangay residents and their information</p>
+        </div>
+        <button class="primary-btn" onclick="openResidentModal(null)">➕ Add New Resident</button>
+      </div>
+      <div class="filters-section">
+        <div class="search-box">
+          <input type="text" id="resSearch" placeholder="Search residents..." class="search-input"
+            oninput="filterResidents()">
+          <button class="search-btn">🔍</button>
+        </div>
+        <div class="filter-options">
+          <select class="filter-select" id="resFilterPurok" onchange="filterResidents()">
+            <option value="">All Puroks</option>
+            <option>Purok 1</option>
+            <option>Purok 2</option>
+            <option>Purok 3</option>
+            <option>Purok 4</option>
+            <option>Purok 5</option>
+          </select>
+          <select class="filter-select" id="resFilterStatus" onchange="filterResidents()">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>NAME</th>
+              <th>PHONE</th>
+              <th>ADDRESS</th>
+              <th>PUROK</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="residentsBody">
+            <tr>
+              <td colspan="6" style="text-align:center;padding:30px;color:var(--text-muted);">⏳ Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="residentModal"
+    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1000;align-items:center;justify-content:center;">
+    <div
+      style="background:#0f1e35;border:1px solid var(--border);border-radius:16px;padding:28px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3 style="font-size:1rem;font-weight:700;color:var(--text);">Add / Edit Resident</h3>
+        <button onclick="closeModal('residentModal')"
+          style="background:none;border:none;color:#7a90b8;font-size:1.4rem;cursor:pointer;line-height:1;">×</button>
+      </div>
+      <div style="margin-bottom:14px;"><label
+          style="font-size:0.75rem;font-weight:600;color:#7a90b8;display:block;margin-bottom:6px;">Full
+          Name</label><input id="res-name" type="text" placeholder="Juan Dela Cruz"
+          style="width:100%;background:var(--surface,#152440);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.84rem;outline:none;">
+      </div>
+      <div style="margin-bottom:14px;"><label
+          style="font-size:0.75rem;font-weight:600;color:#7a90b8;display:block;margin-bottom:6px;">Email</label><input
+          id="res-email" type="email" placeholder="juan@email.com"
+          style="width:100%;background:var(--surface,#152440);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.84rem;outline:none;">
+      </div>
+      <div style="margin-bottom:14px;"><label
+          style="font-size:0.75rem;font-weight:600;color:#7a90b8;display:block;margin-bottom:6px;">Phone</label><input
+          id="res-phone" type="text" placeholder="09XX-XXX-XXXX"
+          style="width:100%;background:var(--surface,#152440);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.84rem;outline:none;">
+      </div>
+      <div style="margin-bottom:14px;"><label
+          style="font-size:0.75rem;font-weight:600;color:#7a90b8;display:block;margin-bottom:6px;">Address</label><input
+          id="res-address" type="text" placeholder="House No., Street, Purok"
+          style="width:100%;background:var(--surface,#152440);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.84rem;outline:none;">
+      </div>
+      <div style="margin-bottom:14px;"><label
+          style="font-size:0.75rem;font-weight:600;color:#7a90b8;display:block;margin-bottom:6px;">Purok</label><select
+          id="res-purok"
+          style="width:100%;background:var(--surface,#152440);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.84rem;outline:none;">
+          <option value="Purok 1">Purok 1</option>
+          <option value="Purok 2">Purok 2</option>
+          <option value="Purok 3">Purok 3</option>
+          <option value="Purok 4">Purok 4</option>
+          <option value="Purok 5">Purok 5</option>
+        </select></div>
+      <div style="margin-bottom:14px;"><label
+          style="font-size:0.75rem;font-weight:600;color:#7a90b8;display:block;margin-bottom:6px;">Status</label><select
+          id="res-status"
+          style="width:100%;background:var(--surface,#152440);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:0.84rem;outline:none;">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select></div>
+      <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end;">
+        <button onclick="closeModal('residentModal')"
+          style="background:transparent;border:1px solid var(--border);color:#7a90b8;padding:10px 18px;border-radius:8px;font-size:0.84rem;cursor:pointer;">Cancel</button>
+        <button onclick="saveResident()"
+          style="background:linear-gradient(135deg,#1d6ef5,#4f46e5);color:white;border:none;padding:10px 22px;border-radius:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">Save</button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-bottom-nav">
+    <div class="nav-items">
+      <a href="admin-dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <a href="residents.html" class="nav-item"><span class="icon">👥</span>Residents</a>
+      <a href="documents.html" class="nav-item"><span class="icon">📋</span>Docs</a>
+      <a href="blotter.html" class="nav-item"><span class="icon">🚨</span>Blotter</a>
+      <a href="announcements.html" class="nav-item"><span class="icon">📢</span>News</a>
+    </div>
+  </nav>
+  <script>
+    function toggleSidebar() {
+      document.querySelector(".sidebar").classList.contains("open") ? closeSidebar() : openSidebar();
+    }
+    function openSidebar() {
+      document.querySelector(".sidebar").classList.add("open");
+      document.getElementById("sidebarOverlay").classList.add("visible");
+      document.getElementById("menuBtn").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeSidebar() {
+      document.querySelector(".sidebar").classList.remove("open");
+      document.getElementById("sidebarOverlay").classList.remove("visible");
+      document.getElementById("menuBtn").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".sidebar-nav a").forEach(function (a) {
+        a.addEventListener("click", function () { if (window.innerWidth <= 768) closeSidebar(); });
+      });
+    });
+  </script>
+  <script type="module" src="firebase.js"></script>
+  <script>
+    // Poll until firebase.js globals are ready (more reliable than event-based)
+    function waitForFirebase(cb) {
+      if (window._firebaseReady && typeof getCurrentUser === "function") { cb(); return; }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window._firebaseReady && typeof getCurrentUser === "function") {
+          clearInterval(iv); cb();
+        } else if (tries > 100) {
+          clearInterval(iv);
+          console.error("Firebase failed to load");
+        }
+      }, 100);
+    }
+    waitForFirebase(function () {
+      var user = getCurrentUser();
+      if (!user) { window.location.href = "login.html"; return; }
+      if (user.role !== "admin") { window.location.href = "user-dashboard.html"; return; }
+      document.getElementById("sidebarName").textContent = user.name;
+      document.getElementById("sidebarAvatar").textContent =
+        user.name.split(" ").map(function (n) { return n[0]; }).join("").toUpperCase();
+      if (typeof pageInit === "function") pageInit();
+    });
+  </script>
+  <script>
+
+    var allResidents = [];
+
+    function pageInit() { loadResidents(); }
+
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    async function loadResidents() {
+      allResidents = await getResidents();
+      renderResidents(allResidents);
+    }
+
+    function renderResidents(data) {
+      var tbody = document.getElementById("residentsBody");
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-muted);">No residents found</td></tr>';
+        return;
+      }
+      var rows = "";
+      for (var i = 0; i < data.length; i++) {
+        var r = data[i];
+        var st = r.status || "active";
+        var stLabel = st.charAt(0).toUpperCase() + st.slice(1);
+        rows += "<tr>" +
+          "<td><strong>" + (r.name || "—") + "</strong><br><small style='color:var(--text-muted)'>" + (r.email || "") + "</small></td>" +
+          "<td>" + (r.phone || "—") + "</td>" +
+          "<td>" + (r.address || "—") + "</td>" +
+          "<td>" + (r.purok || "—") + "</td>" +
+          "<td><span class='status-badge " + st + "'>● " + stLabel + "</span></td>" +
+          "<td>" +
+          "<button onclick=\"editResident('" + r.id + "')\" style='background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;margin-right:4px;'>✏️ Edit</button>" +
+          "<button onclick=\"deleteRes('" + r.id + "')\" style='background:rgba(245,54,92,0.1);border:1px solid rgba(245,54,92,0.2);color:#f5365c;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>🗑️</button>" +
+          "</td>" +
+          "</tr>";
+      }
+      tbody.innerHTML = rows;
+    }
+
+    function filterResidents() {
+      var q = document.getElementById("resSearch").value.toLowerCase();
+      var purok = document.getElementById("resFilterPurok").value;
+      var status = document.getElementById("resFilterStatus").value;
+      renderResidents(allResidents.filter(function (r) {
+        return (!q || (r.name || "").toLowerCase().includes(q) || (r.email || "").toLowerCase().includes(q)) &&
+          (!purok || r.purok === purok) &&
+          (!status || r.status === status);
+      }));
+    }
+
+    var editingResId = null;
+
+    function openResidentModal(r) {
+      editingResId = r ? r.id : null;
+      document.getElementById("res-name").value = r ? (r.name || "") : "";
+      document.getElementById("res-email").value = r ? (r.email || "") : "";
+      document.getElementById("res-phone").value = r ? (r.phone || "") : "";
+      document.getElementById("res-address").value = r ? (r.address || "") : "";
+      document.getElementById("res-purok").value = r ? (r.purok || "Purok 1") : "Purok 1";
+      document.getElementById("res-status").value = r ? (r.status || "active") : "active";
+      document.getElementById("residentModal").style.display = "flex";
+    }
+
+    function editResident(id) {
+      var r = allResidents.find(function (x) { return x.id === id; });
+      if (r) openResidentModal(r);
+    }
+
+    async function saveResident() {
+      var data = {
+        name: document.getElementById("res-name").value.trim(),
+        email: document.getElementById("res-email").value.trim(),
+        phone: document.getElementById("res-phone").value.trim(),
+        address: document.getElementById("res-address").value.trim(),
+        purok: document.getElementById("res-purok").value,
+        status: document.getElementById("res-status").value,
+      };
+      if (!data.name) { showNotification("Name is required", "error"); return; }
+      if (editingResId) {
+        await updateDataItem("residents", editingResId, data);
+        showNotification("Resident updated!", "success");
+      } else {
+        await addDataItem("residents", data);
+        showNotification("Resident added!", "success");
+      }
+      closeModal("residentModal");
+      loadResidents();
+    }
+
+    async function deleteRes(id) {
+      if (!confirm("Delete this resident?")) return;
+      await deleteDataItem("residents", id);
+      showNotification("Resident deleted", "info");
+      loadResidents();
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>DigiBaryo — Barangay General Malvar</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060d1a;
+      --bg2: #0a1628;
+      --card: #0f1e35;
+      --card2: #152440;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(255, 255, 255, 0.13);
+      --blue: #1d6ef5;
+      --blue2: #3b82f6;
+      --blue-glow: rgba(29, 110, 245, 0.2);
+      --green: #0ecf7c;
+      --green-dim: rgba(14, 207, 124, 0.12);
+      --amber: #f5a623;
+      --amber-dim: rgba(245, 166, 35, 0.12);
+      --red: #f5365c;
+      --red-dim: rgba(245, 54, 92, 0.12);
+      --purple: #8b5cf6;
+      --purple-dim: rgba(139, 92, 246, 0.12);
+      --pink: #ec4899;
+      --text: #eef2ff;
+      --text2: #7a90b8;
+      --text3: #3d5278;
+      --font: 'Outfit', sans-serif;
+      --font2: 'DM Sans', sans-serif;
+      --r: 18px;
+      --r2: 12px;
+      --r3: 8px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font2);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(29, 110, 245, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -150px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--card2);
+      border-radius: 99px;
+    }
+
+    /* ── LAYOUT ── */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 280px;
+      max-width: 85vw;
+      min-height: 100vh;
+      background: #0a1628;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 300;
+      overflow-y: auto;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar-logo-area {
+      padding: 22px 18px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 0 0 2px rgba(29, 110, 245, 0.4);
+    }
+
+    .logo-text h2 {
+      font-family: var(--font);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span {
+      font-size: 0.62rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 10px;
+    }
+
+    .nav-label {
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text3);
+      padding: 10px 10px 5px;
+      display: block;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text2);
+      font-size: 0.85rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      border: 1px solid transparent;
+      text-decoration: none;
+      margin-bottom: 2px;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font2);
+    }
+
+    .nav-item:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(29, 110, 245, 0.16), rgba(59, 130, 246, 0.08));
+      color: var(--blue2);
+      font-weight: 600;
+      border-color: rgba(59, 130, 246, 0.2);
+      position: relative;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 25%;
+      height: 50%;
+      width: 3px;
+      background: var(--blue2);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-icon {
+      font-size: 1.05rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--red);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 99px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .sidebar-foot {
+      padding: 14px 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .user-ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .user-ava-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .user-ava-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-ava-role {
+      font-size: 0.68rem;
+      color: var(--text3);
+      display: block;
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 9px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text2);
+      font-family: var(--font2);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-logout:hover {
+      background: var(--red-dim);
+      border-color: rgba(245, 54, 92, 0.3);
+      color: var(--red);
+    }
+
+    /* ── MOBILE TOPBAR ── */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      z-index: 250;
+      padding: 0 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mobile-topbar-logo img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .mobile-topbar-logo h2 {
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hamburger {
+      width: 38px;
+      height: 38px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: fixed;
+      top: 10px;
+      right: 14px;
+      z-index: 500;
+      display: none;
+    }
+
+    .hamburger span {
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.22s var(--ease);
+      display: block;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s;
+    }
+
+    .sidebar-overlay.show {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 28px 28px 100px;
+      min-height: 100vh;
+    }
+
+    .section {
+      display: none;
+      animation: fadeUp 0.3s var(--ease);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-title {
+      font-family: var(--font);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 0.82rem;
+      color: var(--text2);
+      margin-bottom: 22px;
+    }
+
+    /* ── HERO ── */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f2a5e 0%, #1a3a7a 50%, rgba(29, 110, 245, 0.3) 100%);
+      border: 1px solid rgba(29, 110, 245, 0.25);
+      border-radius: var(--r);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: '🏘️';
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 5rem;
+      opacity: 0.08;
+    }
+
+    .hero-banner h1 {
+      font-family: var(--font);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 14px;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-date::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: block;
+    }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 16px;
+      transition: all 0.2s var(--ease);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-pill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      border-radius: var(--r2) var(--r2) 0 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .stat-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .stat-pill:hover::after {
+      opacity: 1;
+    }
+
+    .stat-pill.blue::after {
+      background: linear-gradient(90deg, var(--blue), var(--blue2));
+    }
+
+    .stat-pill.green::after {
+      background: var(--green);
+    }
+
+    .stat-pill.amber::after {
+      background: var(--amber);
+    }
+
+    .stat-pill.purple::after {
+      background: var(--purple);
+    }
+
+    .stat-pill-icon {
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .stat-pill.blue .stat-pill-icon {
+      background: rgba(29, 110, 245, 0.12);
+    }
+
+    .stat-pill.green .stat-pill-icon {
+      background: var(--green-dim);
+    }
+
+    .stat-pill.amber .stat-pill-icon {
+      background: var(--amber-dim);
+    }
+
+    .stat-pill.purple .stat-pill-icon {
+      background: var(--purple-dim);
+    }
+
+    .stat-pill-num {
+      font-family: var(--font);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-pill-label {
+      font-size: 0.72rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .see-all {
+      font-size: 0.75rem;
+      color: var(--blue2);
+      font-weight: 600;
+      padding: 5px 12px;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.18s;
+      background: none;
+      font-family: var(--font2);
+    }
+
+    .see-all:hover {
+      background: var(--blue-glow);
+    }
+
+    /* ── QUICK ACTIONS ── */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border2);
+    }
+
+    .quick-card:hover.blue {
+      box-shadow: 0 12px 30px rgba(29, 110, 245, 0.15);
+      border-color: rgba(29, 110, 245, 0.3);
+    }
+
+    .quick-card:hover.green {
+      box-shadow: 0 12px 30px rgba(14, 207, 124, 0.12);
+      border-color: rgba(14, 207, 124, 0.3);
+    }
+
+    .quick-card:hover.amber {
+      box-shadow: 0 12px 30px rgba(245, 166, 35, 0.12);
+      border-color: rgba(245, 166, 35, 0.3);
+    }
+
+    .quick-card:hover.red {
+      box-shadow: 0 12px 30px rgba(245, 54, 92, 0.12);
+      border-color: rgba(245, 54, 92, 0.3);
+    }
+
+    .quick-card:hover.purple {
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .quick-card:hover.pink {
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.12);
+      border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .quick-card-icon {
+      font-size: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-card.blue .quick-card-icon {
+      background: rgba(29, 110, 245, 0.12);
+    }
+
+    .quick-card.green .quick-card-icon {
+      background: var(--green-dim);
+    }
+
+    .quick-card.amber .quick-card-icon {
+      background: var(--amber-dim);
+    }
+
+    .quick-card.red .quick-card-icon {
+      background: var(--red-dim);
+    }
+
+    .quick-card.purple .quick-card-icon {
+      background: var(--purple-dim);
+    }
+
+    .quick-card.pink .quick-card-icon {
+      background: rgba(236, 72, 153, 0.1);
+    }
+
+    .quick-card h4 {
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-card p {
+      font-size: 0.72rem;
+      color: var(--text2);
+      line-height: 1.4;
+    }
+
+    .quick-tag {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--card2);
+      color: var(--text3);
+      border: 1px solid var(--border);
+      margin-top: 2px;
+    }
+
+    /* ── ANNOUNCEMENTS HOME ── */
+    .ann-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .ann-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ann-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--blue), var(--purple));
+    }
+
+    .ann-item:hover {
+      border-color: var(--border2);
+      transform: translateX(3px);
+    }
+
+    .ann-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      background: var(--blue-glow);
+    }
+
+    .ann-body {
+      flex: 1;
+    }
+
+    .ann-title {
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .ann-desc {
+      font-size: 0.75rem;
+      color: var(--text2);
+      line-height: 1.45;
+    }
+
+    .ann-date {
+      font-size: 0.68rem;
+      color: var(--text3);
+      margin-top: 5px;
+      display: block;
+    }
+
+    /* ── DOC TYPES ── */
+    .doc-types {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .doc-type-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      text-align: center;
+    }
+
+    .doc-type-card:hover {
+      border-color: rgba(29, 110, 245, 0.3);
+      box-shadow: 0 8px 24px rgba(29, 110, 245, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .doc-type-card.selected {
+      background: rgba(29, 110, 245, 0.1);
+      border-color: rgba(29, 110, 245, 0.4);
+    }
+
+    .doc-type-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .doc-type-name {
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .doc-fee {
+      font-size: 0.7rem;
+      color: var(--text2);
+      margin-top: 3px;
+    }
+
+    /* ── FORMS ── */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .form-card h4 {
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fg {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .fg label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 6px;
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: var(--r3);
+      padding: 10px 13px;
+      color: var(--text);
+      font-family: var(--font2);
+      font-size: 0.84rem;
+      outline: none;
+      transition: all 0.18s var(--ease);
+      width: 100%;
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--blue2);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .fg input::placeholder,
+    .fg textarea::placeholder {
+      color: var(--text3);
+    }
+
+    .fg select option {
+      background: var(--card);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #4f46e5);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--r3);
+      font-family: var(--font2);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      box-shadow: 0 4px 16px rgba(29, 110, 245, 0.3);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(29, 110, 245, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 10px 18px;
+      border-radius: var(--r3);
+      font-family: var(--font2);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: var(--card2);
+      color: var(--text);
+    }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      overflow: hidden;
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrap th {
+      background: var(--card2);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text2);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .table-wrap td {
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: var(--text2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table-wrap tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-wrap tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.pending {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid rgba(245, 166, 35, 0.2);
+    }
+
+    .badge.processing {
+      background: rgba(29, 110, 245, 0.12);
+      color: var(--blue2);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .badge.completed {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(14, 207, 124, 0.2);
+    }
+
+    .badge.cancelled {
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid rgba(245, 54, 92, 0.2);
+    }
+
+    .badge.approved {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(14, 207, 124, 0.2);
+    }
+
+    .badge.rejected {
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid rgba(245, 54, 92, 0.2);
+    }
+
+    /* ── PAYMENTS ── */
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pay-method {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--r2);
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .pay-method:hover,
+    .pay-method.active {
+      border-color: rgba(29, 110, 245, 0.4);
+      background: rgba(29, 110, 245, 0.08);
+    }
+
+    .pay-method-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .pay-method-name {
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pay-method-sub {
+      font-size: 0.68rem;
+      color: var(--text2);
+      margin-top: 2px;
+    }
+
+    .pay-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pay-cat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .pay-cat:hover {
+      transform: translateY(-2px);
+      border-color: var(--border2);
+    }
+
+    .pay-cat-icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .pay-cat-name {
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pay-cat-desc {
+      font-size: 0.72rem;
+      color: var(--text2);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .pay-amount {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* ── HOTLINES ── */
+    .hotline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hotline-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      transition: all 0.2s var(--ease);
+    }
+
+    .hotline-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px);
+    }
+
+    .hotline-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .hotline-icon.red {
+      background: var(--red-dim);
+    }
+
+    .hotline-icon.blue {
+      background: rgba(29, 110, 245, 0.12);
+    }
+
+    .hotline-icon.green {
+      background: var(--green-dim);
+    }
+
+    .hotline-icon.amber {
+      background: var(--amber-dim);
+    }
+
+    .hotline-icon.purple {
+      background: var(--purple-dim);
+    }
+
+    .hotline-info {
+      flex: 1;
+    }
+
+    .hotline-name {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hotline-num {
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue2);
+      margin: 3px 0;
+    }
+
+    .hotline-desc {
+      font-size: 0.72rem;
+      color: var(--text2);
+    }
+
+    .btn-call {
+      padding: 7px 14px;
+      background: var(--green-dim);
+      border: 1px solid rgba(14, 207, 124, 0.25);
+      border-radius: var(--r3);
+      color: var(--green);
+      font-family: var(--font2);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-call:hover {
+      background: rgba(14, 207, 124, 0.2);
+    }
+
+    .dir-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dir-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s var(--ease);
+    }
+
+    .dir-item:hover {
+      border-color: var(--border2);
+    }
+
+    .dir-ava {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .dir-info {
+      flex: 1;
+    }
+
+    .dir-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dir-pos {
+      font-size: 0.72rem;
+      color: var(--blue2);
+      margin-top: 2px;
+    }
+
+    .dir-num {
+      font-size: 0.72rem;
+      color: var(--text2);
+    }
+
+    /* ── ANNOUNCEMENTS FULL ── */
+    .ann-full-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .ann-full-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s var(--ease);
+    }
+
+    .ann-full-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--blue), var(--purple));
+    }
+
+    .ann-full-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .ann-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .ann-cat.general {
+      background: rgba(100, 100, 120, 0.15);
+      color: var(--text2);
+    }
+
+    .ann-cat.health {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .ann-cat.urgent {
+      background: var(--red-dim);
+      color: var(--red);
+    }
+
+    .ann-cat.event {
+      background: var(--purple-dim);
+      color: var(--purple);
+    }
+
+    .ann-full-title {
+      font-family: var(--font);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .ann-full-body {
+      font-size: 0.78rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    .ann-full-date {
+      font-size: 0.68rem;
+      color: var(--text3);
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* ── PROFILE ── */
+    .profile-hero {
+      background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .profile-ava-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(29, 110, 245, 0.3);
+    }
+
+    .profile-meta h3 {
+      font-family: var(--font);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .profile-meta p {
+      font-size: 0.8rem;
+      color: var(--text2);
+      margin-top: 3px;
+    }
+
+    .profile-meta .profile-role {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(29, 110, 245, 0.12);
+      color: var(--blue2);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── PHOTO / CAMERA ── */
+    .photo-upload-area {
+      border: 2px dashed var(--border2);
+      border-radius: var(--r2);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+      background: var(--card2);
+    }
+
+    .photo-upload-area:hover,
+    .photo-upload-area.drag-over {
+      border-color: var(--blue2);
+      background: rgba(29, 110, 245, 0.06);
+    }
+
+    .photo-upload-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .photo-upload-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .photo-upload-sub {
+      font-size: 0.72rem;
+      color: var(--text2);
+    }
+
+    .photo-upload-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-camera {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--r3);
+      background: linear-gradient(135deg, var(--blue), #4f46e5);
+      color: white;
+      border: none;
+      font-family: var(--font2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      box-shadow: 0 4px 14px rgba(29, 110, 245, 0.3);
+    }
+
+    .btn-camera:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-gallery {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--r3);
+      background: var(--card);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      font-family: var(--font2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .btn-gallery:hover {
+      background: var(--card2);
+    }
+
+    .photo-previews {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .photo-thumb {
+      position: relative;
+      border-radius: var(--r3);
+      overflow: hidden;
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+    }
+
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(245, 54, 92, 0.9);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .photo-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text2);
+      margin-top: 10px;
+    }
+
+    .photo-count-badge span {
+      background: rgba(29, 110, 245, 0.15);
+      color: var(--blue2);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    /* ── CAMERA MODAL ── */
+    .camera-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 1000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .camera-modal.open {
+      display: flex;
+    }
+
+    .camera-video {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--r);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .camera-video video {
+      width: 100%;
+      display: block;
+    }
+
+    .camera-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 28px;
+      padding: 0 20px;
+    }
+
+    .btn-capture {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: white;
+      border: 5px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .btn-capture:hover {
+      transform: scale(1.08);
+    }
+
+    .btn-capture:active {
+      transform: scale(0.93);
+    }
+
+    .btn-cam-close,
+    .btn-cam-flip {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+
+    .btn-cam-close:hover,
+    .btn-cam-flip:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .camera-tip {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.75rem;
+      margin-top: 16px;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      z-index: 190;
+      padding: 6px 0 max(env(safe-area-inset-bottom, 6px), 6px);
+    }
+
+    .bnav-items {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      color: var(--text3);
+      font-size: 0.58rem;
+      font-weight: 600;
+      min-width: 52px;
+      background: none;
+      border: none;
+      font-family: var(--font2);
+    }
+
+    .bnav-item .bni {
+      font-size: 1.3rem;
+    }
+
+    .bnav-item.active {
+      color: var(--blue2);
+    }
+
+    .bnav-item.active .bni-wrap {
+      background: rgba(29, 110, 245, 0.12);
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: all 0.3s var(--ease);
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success {
+      border-left: 3px solid var(--green);
+    }
+
+    .toast.error {
+      border-left: 3px solid var(--red);
+    }
+
+    .toast.info {
+      border-left: 3px solid var(--blue2);
+    }
+
+    /* ── MISC ── */
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text2);
+      font-size: 0.85rem;
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pay-methods {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ann-full-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hotline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .doc-types {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pay-categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:768px) {
+      .hamburger {
+        display: flex !important;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 70px 14px 80px;
+      }
+
+      .bottom-nav {
+        display: block;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .pay-methods {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pay-categories {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-banner h1 {
+        font-size: 1.15rem;
+      }
+
+      .hotline-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hotline-card .btn-call {
+        margin-top: 8px;
+      }
+
+      .doc-types {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .photo-previews {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media(max-width:480px) {
+      .stats-row {
+        gap: 8px;
+      }
+
+      .stat-pill-num {
+        font-size: 1.6rem;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .quick-card p {
+        display: none;
+      }
+
+      .pay-methods {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .hotline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ann-full-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-banner {
+        padding: 18px;
+      }
+
+      .main {
+        padding: 66px 12px 76px;
+      }
+
+      .photo-upload-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-camera,
+      .btn-gallery {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mobile Top Bar -->
+  <div class="mobile-topbar">
+    <div class="mobile-topbar-logo">
+      <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+      <h2>DigiBaryo</h2>
+    </div>
+  </div>
+
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger" onclick="toggleSidebar()">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo-area">
+        <img src="logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+        <div class="logo-text">
+          <h2>DigiBaryo</h2>
+          <span>Brgy. General Malvar</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-label">Main</span>
+        <button class="nav-item active" onclick="showSection('home',this)">
+          <span class="nav-icon">🏠</span> Home
+        </button>
+
+        <span class="nav-label">Services</span>
+        <button class="nav-item" onclick="showSection('documents',this)">
+          <span class="nav-icon">📋</span> Document Requests
+        </button>
+        <button class="nav-item" onclick="showSection('payments',this)">
+          <span class="nav-icon">💳</span> Pay Taxes & Fees
+        </button>
+        <button class="nav-item" onclick="showSection('announcements',this)">
+          <span class="nav-icon">📢</span> Announcements
+          <span class="nav-badge" id="ann-badge">0</span>
+        </button>
+        <button class="nav-item" onclick="showSection('hotlines',this)">
+          <span class="nav-icon">🚨</span> Hotlines & Directory
+        </button>
+        <button class="nav-item" onclick="showSection('blotter',this)">
+          <span class="nav-icon">📝</span> Blotter Report
+        </button>
+
+        <span class="nav-label">Account</span>
+        <button class="nav-item" onclick="showSection('profile',this)">
+          <span class="nav-icon">👤</span> My Profile
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="user-ava" id="sidebarAva">U</div>
+          <div class="user-ava-info">
+            <span class="user-ava-name" id="sidebarName">Resident</span>
+            <span class="user-ava-role">Resident</span>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- HOME -->
+      <div class="section active" id="sec-home">
+        <div class="hero-banner">
+          <h1>Mabuhay, <span id="greetName">Resident</span>! 👋</h1>
+          <p>Welcome to DigiBaryo — your barangay at your fingertips</p>
+          <span class="hero-date" id="heroDate">Loading...</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-pill blue">
+            <div class="stat-pill-icon">📋</div>
+            <div class="stat-pill-num" id="statRequests">0</div>
+            <div class="stat-pill-label">My Requests</div>
+          </div>
+          <div class="stat-pill green">
+            <div class="stat-pill-icon">✅</div>
+            <div class="stat-pill-num" id="statCompleted">0</div>
+            <div class="stat-pill-label">Completed</div>
+          </div>
+          <div class="stat-pill amber">
+            <div class="stat-pill-icon">⏳</div>
+            <div class="stat-pill-num" id="statPending">0</div>
+            <div class="stat-pill-label">Pending</div>
+          </div>
+          <div class="stat-pill purple">
+            <div class="stat-pill-icon">📢</div>
+            <div class="stat-pill-num" id="statAnn">0</div>
+            <div class="stat-pill-label">Announcements</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>⚡ Quick Actions</h3>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-card blue" onclick="showSection('documents',null)">
+            <div class="quick-card-icon">📝</div>
+            <h4>Request Document</h4>
+            <p>Clearance, certificates & more</p>
+            <span class="quick-tag">Most Popular</span>
+          </div>
+          <div class="quick-card green" onclick="showSection('payments',null)">
+            <div class="quick-card-icon">💳</div>
+            <h4>Pay Taxes & Fees</h4>
+            <p>GCash, Maya, Online Banking</p>
+            <span class="quick-tag">Online</span>
+          </div>
+          <div class="quick-card amber" onclick="showSection('announcements',null)">
+            <div class="quick-card-icon">📢</div>
+            <h4>Announcements</h4>
+            <p>Latest community updates</p>
+            <span class="quick-tag">New</span>
+          </div>
+          <div class="quick-card red" onclick="showSection('hotlines',null)">
+            <div class="quick-card-icon">🚨</div>
+            <h4>Emergency Hotlines</h4>
+            <p>Fire, Police, Medical</p>
+            <span class="quick-tag">24/7</span>
+          </div>
+          <div class="quick-card purple" onclick="showSection('blotter',null)">
+            <div class="quick-card-icon">📋</div>
+            <h4>Blotter Report</h4>
+            <p>File an incident report</p>
+            <span class="quick-tag">Important</span>
+          </div>
+          <div class="quick-card pink" onclick="showSection('hotlines',null)">
+            <div class="quick-card-icon">📞</div>
+            <h4>Officials Directory</h4>
+            <p>Contact barangay officials</p>
+            <span class="quick-tag">Directory</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>📢 Latest Announcements</h3>
+          <button class="see-all" onclick="showSection('announcements',null)">See All</button>
+        </div>
+        <div class="ann-list" id="homeAnnList">
+          <div class="empty"><span class="empty-icon">📢</span>Loading announcements...</div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTS -->
+      <div class="section" id="sec-documents">
+        <div class="page-title">📋 Document Requests</div>
+        <div class="page-sub">Request official barangay documents online</div>
+
+        <div class="section-head">
+          <h3>Select Document Type</h3>
+          <button class="btn-primary" onclick="toggleDocForm()">+ New Request</button>
+        </div>
+
+        <div class="doc-types">
+          <div class="doc-type-card" onclick="selectDoc('Barangay Clearance',50)">
+            <div class="doc-type-icon">🏛️</div>
+            <div class="doc-type-name">Barangay Clearance</div>
+            <div class="doc-fee">₱50.00</div>
+          </div>
+          <div class="doc-type-card" onclick="selectDoc('Residency Certificate',50)">
+            <div class="doc-type-icon">🏠</div>
+            <div class="doc-type-name">Residency Certificate</div>
+            <div class="doc-fee">₱50.00</div>
+          </div>
+          <div class="doc-type-card" onclick="selectDoc('Certificate of Good Moral Character',75)">
+            <div class="doc-type-icon">⭐</div>
+            <div class="doc-type-name">Good Moral Certificate</div>
+            <div class="doc-fee">₱75.00</div>
+          </div>
+          <div class="doc-type-card" onclick="selectDoc('Indigent Certificate',0)">
+            <div class="doc-type-icon">📄</div>
+            <div class="doc-type-name">Indigent Certificate</div>
+            <div class="doc-fee">Free</div>
+          </div>
+          <div class="doc-type-card" onclick="selectDoc('Business Permit Clearance',150)">
+            <div class="doc-type-icon">🏪</div>
+            <div class="doc-type-name">Business Permit</div>
+            <div class="doc-fee">₱150.00</div>
+          </div>
+          <div class="doc-type-card" onclick="selectDoc('Barangay ID',100)">
+            <div class="doc-type-icon">🪪</div>
+            <div class="doc-type-name">Barangay ID</div>
+            <div class="doc-fee">₱100.00</div>
+          </div>
+        </div>
+
+        <div class="form-card" id="docForm" style="display:none;">
+          <h4>📝 New Document Request</h4>
+          <div class="form-row">
+            <div class="fg">
+              <label>Document Type *</label>
+              <select id="docType">
+                <option value="">Select type</option>
+                <option>Barangay Clearance</option>
+                <option>Residency Certificate</option>
+                <option>Certificate of Good Moral Character</option>
+                <option>Indigent Certificate</option>
+                <option>Business Permit Clearance</option>
+                <option>Barangay ID</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Purpose *</label>
+              <input type="text" id="docPurpose" placeholder="e.g. Employment, Loan">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Number of Copies</label>
+              <input type="number" id="docCopies" value="1" min="1" max="10">
+            </div>
+            <div class="fg">
+              <label>Needed By</label>
+              <input type="date" id="docNeeded">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Additional Notes</label>
+            <textarea id="docNotes" rows="2" placeholder="Any special instructions..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-ghost" onclick="toggleDocForm()">Cancel</button>
+            <button class="btn-primary" onclick="submitDocRequest()">Submit Request</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>My Requests</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Document</th>
+                <th>Purpose</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="docTableBody">
+              <tr>
+                <td colspan="6">
+                  <div class="empty"><span class="empty-icon">📭</span>No requests yet. Click "New Request" to start.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div class="section" id="sec-payments">
+        <div class="page-title">💳 Pay Taxes & Fees</div>
+        <div class="page-sub">Settle your barangay payments conveniently</div>
+
+        <div class="section-head">
+          <h3>Payment Method</h3>
+        </div>
+        <div class="pay-methods">
+          <div class="pay-method active" id="pm-gcash" onclick="selectPayMethod('gcash')">
+            <div class="pay-method-icon">💙</div>
+            <div class="pay-method-name">GCash</div>
+            <div class="pay-method-sub">Instant transfer</div>
+          </div>
+          <div class="pay-method" id="pm-maya" onclick="selectPayMethod('maya')">
+            <div class="pay-method-icon">💚</div>
+            <div class="pay-method-name">Maya</div>
+            <div class="pay-method-sub">Instant transfer</div>
+          </div>
+          <div class="pay-method" id="pm-bank" onclick="selectPayMethod('bank')">
+            <div class="pay-method-icon">🏦</div>
+            <div class="pay-method-name">Online Banking</div>
+            <div class="pay-method-sub">BDO, BPI, UnionBank</div>
+          </div>
+          <div class="pay-method" id="pm-cash" onclick="selectPayMethod('cash')">
+            <div class="pay-method-icon">💵</div>
+            <div class="pay-method-name">Cash</div>
+            <div class="pay-method-sub">Pay at Barangay Hall</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Payment Categories</h3>
+        </div>
+        <div class="pay-categories">
+          <div class="pay-cat" onclick="selectPayCat('Real Property Tax','Real Property Tax','500.00')">
+            <div class="pay-cat-icon">🏘️</div>
+            <div class="pay-cat-name">Real Property Tax</div>
+            <div class="pay-cat-desc">Annual property tax for landowners</div>
+            <span class="pay-amount">From ₱500.00</span>
+          </div>
+          <div class="pay-cat" onclick="selectPayCat('Business Permit','Business Permit Renewal','500.00')">
+            <div class="pay-cat-icon">🏪</div>
+            <div class="pay-cat-name">Business Permit</div>
+            <div class="pay-cat-desc">Annual business permit renewal</div>
+            <span class="pay-amount">From ₱500.00</span>
+          </div>
+          <div class="pay-cat" onclick="selectPayCat('Document Fee','Document Processing Fee','50.00')">
+            <div class="pay-cat-icon">📄</div>
+            <div class="pay-cat-name">Document Fees</div>
+            <div class="pay-cat-desc">Clearance, certificates & IDs</div>
+            <span class="pay-amount">From ₱50.00</span>
+          </div>
+          <div class="pay-cat" onclick="selectPayCat('Barangay ID','Barangay ID Fee','100.00')">
+            <div class="pay-cat-icon">🪪</div>
+            <div class="pay-cat-name">Barangay ID</div>
+            <div class="pay-cat-desc">Official barangay identification</div>
+            <span class="pay-amount">₱100.00</span>
+          </div>
+          <div class="pay-cat" onclick="selectPayCat('Community Tax','Community Tax Certificate','20.00')">
+            <div class="pay-cat-icon">🏛️</div>
+            <div class="pay-cat-name">Community Tax</div>
+            <div class="pay-cat-desc">Annual community tax certificate</div>
+            <span class="pay-amount">From ₱20.00</span>
+          </div>
+          <div class="pay-cat" onclick="selectPayCat('Other Fee','Other Barangay Fee','0.00')">
+            <div class="pay-cat-icon">📋</div>
+            <div class="pay-cat-name">Other Fees</div>
+            <div class="pay-cat-desc">Miscellaneous barangay fees</div>
+            <span class="pay-amount">Varies</span>
+          </div>
+        </div>
+
+        <div class="form-card" id="payForm" style="display:none;">
+          <h4>💳 Payment Details</h4>
+          <div class="form-row">
+            <div class="fg">
+              <label>Payment For</label>
+              <input type="text" id="payFor" readonly>
+            </div>
+            <div class="fg">
+              <label>Amount (₱)</label>
+              <input type="number" id="payAmount" placeholder="Enter amount">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Reference / Your Name</label>
+              <input type="text" id="payRef" placeholder="Your name or reference no.">
+            </div>
+            <div class="fg">
+              <label>Payment Method</label>
+              <input type="text" id="payMethod" readonly>
+            </div>
+          </div>
+
+          <div id="gcashInfo"
+            style="background:rgba(29,110,245,0.08);border:1px solid rgba(29,110,245,0.2);border-radius:10px;padding:14px;margin-bottom:14px;">
+            <div style="font-size:0.82rem;font-weight:700;color:var(--blue2);margin-bottom:6px;">📱 GCash Payment
+              Instructions</div>
+            <div style="font-size:0.78rem;color:var(--text2);line-height:1.6;">
+              Send to: <strong style="color:var(--text);">0993-641-8905</strong> (Barangay General Malvar)<br>
+              Account Name: <strong style="color:var(--text);">BRGY. GENERAL MALVAR TREASURER</strong><br>
+              After payment, enter your GCash reference number above and click Submit.
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-ghost" onclick="closePayForm()">Cancel</button>
+            <button class="btn-primary" onclick="submitPayment()">Submit Payment</button>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:8px;">
+          <h3>Payment History</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref #</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="payTableBody">
+              <tr>
+                <td colspan="6">
+                  <div class="empty"><span class="empty-icon">💳</span>No payment history yet.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENTS -->
+      <div class="section" id="sec-announcements">
+        <div class="page-title">📢 Announcements</div>
+        <div class="page-sub">Stay updated with your community</div>
+        <div class="ann-full-grid" id="annFullGrid">
+          <div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:40px;">Loading...</div>
+        </div>
+      </div>
+
+      <!-- HOTLINES -->
+      <div class="section" id="sec-hotlines">
+        <div class="page-title">🚨 Emergency Hotlines</div>
+        <div class="page-sub">Reach help immediately when you need it most</div>
+
+        <div class="hotline-grid">
+          <div class="hotline-card">
+            <div class="hotline-icon red">🚒</div>
+            <div class="hotline-info">
+              <div class="hotline-name">Bureau of Fire Protection</div>
+              <div class="hotline-num">09999946615</div>
+              <div class="hotline-desc">Fire emergency response</div>
+            </div>
+            <a href="tel:09999946615" class="btn-call">📞 Call</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-icon blue">👮</div>
+            <div class="hotline-info">
+              <div class="hotline-name">Philippine National Police</div>
+              <div class="hotline-num">09998171462</div>
+              <div class="hotline-desc">Police emergency line</div>
+            </div>
+            <a href="tel:09998171462" class="btn-call">📞 Call</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-icon green">🚑</div>
+            <div class="hotline-info">
+              <div class="hotline-name">Emergency Medical Services</div>
+              <div class="hotline-num">09384127493</div>
+              <div class="hotline-desc">Medical emergency & ambulance</div>
+            </div>
+            <a href="tel:09384127493" class="btn-call">📞 Call</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-icon amber">🏛️</div>
+            <div class="hotline-info">
+              <div class="hotline-name">Barangay Hall</div>
+              <div class="hotline-num">0993-641-8905</div>
+              <div class="hotline-desc">Barangay General Malvar office</div>
+            </div>
+            <a href="tel:09936418905" class="btn-call">📞 Call</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-icon red">🆘</div>
+            <div class="hotline-info">
+              <div class="hotline-name">NDRRMC Hotline</div>
+              <div class="hotline-num">911</div>
+              <div class="hotline-desc">National disaster & emergency</div>
+            </div>
+            <a href="tel:911" class="btn-call">📞 Call</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-icon purple">🏥</div>
+            <div class="hotline-info">
+              <div class="hotline-name">Barangay Health Center</div>
+              <div class="hotline-num">0963-217-9814</div>
+              <div class="hotline-desc">Health consultations & services</div>
+            </div>
+            <a href="tel:09632179814" class="btn-call">📞 Call</a>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:24px;">
+          <h3>👔 Officials Directory</h3>
+        </div>
+        <div class="dir-list" id="dirList"></div>
+      </div>
+
+      <!-- BLOTTER -->
+      <div class="section" id="sec-blotter">
+        <div class="page-title">📝 Blotter Report</div>
+        <div class="page-sub">File an incident report to the barangay</div>
+
+        <div class="form-card">
+          <h4>📝 New Blotter Report</h4>
+          <div class="fg">
+            <label>Incident Title *</label>
+            <input type="text" id="blotTitle" placeholder="Brief description of the incident">
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Incident Type</label>
+              <select id="blotType">
+                <option>General Incident</option>
+                <option>Noise Complaint</option>
+                <option>Physical Injury</option>
+                <option>Theft</option>
+                <option>Trespassing</option>
+                <option>Dispute</option>
+                <option>Accident</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Date & Time *</label>
+              <input type="datetime-local" id="blotDate">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Location *</label>
+            <input type="text" id="blotLocation" placeholder="Where did the incident occur?">
+          </div>
+          <div class="fg">
+            <label>Detailed Description *</label>
+            <textarea id="blotDesc" rows="4" placeholder="Provide full details of the incident..."></textarea>
+          </div>
+
+          <!-- PHOTO ATTACHMENT -->
+          <div class="fg">
+            <label>📸 Attach Photos / Evidence <span style="color:var(--text3);font-weight:400;">(optional, max
+                5)</span></label>
+            <div class="photo-upload-area" id="blotDropZone" ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+              <span class="photo-upload-icon">📷</span>
+              <div class="photo-upload-title">Attach photos as evidence</div>
+              <div class="photo-upload-sub">Take a photo with camera or choose from your gallery</div>
+              <div class="photo-upload-btns">
+                <button type="button" class="btn-camera" onclick="openCamera()">📸 Take Photo</button>
+                <button type="button" class="btn-gallery" onclick="document.getElementById('blotFileInput').click()">🖼️
+                  Choose from Gallery</button>
+              </div>
+              <input type="file" id="blotFileInput" accept="image/*" multiple style="display:none"
+                onchange="handleFileSelect(event)">
+            </div>
+            <div class="photo-previews" id="blotPreviews"></div>
+            <div class="photo-count-badge" id="photoCountBadge" style="display:none">
+              📎 <span id="photoCount">0</span> photo(s) attached
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-primary" onclick="submitBlotter()">Submit Report</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>My Blotter Reports</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Report ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Photos</th>
+              </tr>
+            </thead>
+            <tbody id="blotTableBody">
+              <tr>
+                <td colspan="6">
+                  <div class="empty"><span class="empty-icon">📋</span>No blotter reports filed yet.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="section" id="sec-profile">
+        <div class="page-title">👤 My Profile</div>
+        <div class="page-sub">Manage your account information</div>
+
+        <div class="profile-hero">
+          <div class="profile-ava-lg" id="profileAva">U</div>
+          <div class="profile-meta">
+            <h3 id="profileName">Resident</h3>
+            <p id="profileEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                data-cfemail="126077617b76777c6652777f737b7e3c717d7f">[email&#160;protected]</a></p>
+            <span class="profile-role">Resident</span>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="form-card">
+            <h4>✏️ Update Profile</h4>
+            <div class="fg">
+              <label>Full Name</label>
+              <input type="text" id="pfName" placeholder="Your full name">
+            </div>
+            <div class="fg">
+              <label>Phone Number</label>
+              <input type="tel" id="pfPhone" placeholder="09XX-XXX-XXXX">
+            </div>
+            <div class="fg">
+              <label>Complete Address</label>
+              <textarea id="pfAddress" rows="2" placeholder="House no., Street, Purok"></textarea>
+            </div>
+            <button class="btn-primary" onclick="updateProfile()">Save Changes</button>
+          </div>
+
+          <div class="form-card">
+            <h4>🔒 Change Password</h4>
+            <div class="fg">
+              <label>Current Password</label>
+              <input type="password" id="pfCurPass" placeholder="Enter current password">
+            </div>
+            <div class="fg">
+              <label>New Password</label>
+              <input type="password" id="pfNewPass" placeholder="Min. 6 characters">
+            </div>
+            <div class="fg">
+              <label>Confirm New Password</label>
+              <input type="password" id="pfConPass" placeholder="Repeat new password">
+            </div>
+            <button class="btn-primary" onclick="changePass()">Update Password</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bnav-items">
+      <button class="bnav-item active" id="bn-home" onclick="showSection('home',null);setBottomNav('home')">
+        <div class="bni-wrap"><span class="bni">🏠</span></div><span>Home</span>
+      </button>
+      <button class="bnav-item" id="bn-documents" onclick="showSection('documents',null);setBottomNav('documents')">
+        <div class="bni-wrap"><span class="bni">📋</span></div><span>Docs</span>
+      </button>
+      <button class="bnav-item" id="bn-payments" onclick="showSection('payments',null);setBottomNav('payments')">
+        <div class="bni-wrap"><span class="bni">💳</span></div><span>Pay</span>
+      </button>
+      <button class="bnav-item" id="bn-hotlines" onclick="showSection('hotlines',null);setBottomNav('hotlines')">
+        <div class="bni-wrap"><span class="bni">🚨</span></div><span>Hotlines</span>
+      </button>
+      <button class="bnav-item" id="bn-profile" onclick="showSection('profile',null);setBottomNav('profile')">
+        <div class="bni-wrap"><span class="bni">👤</span></div><span>Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Camera Modal -->
+  <div class="camera-modal" id="cameraModal">
+    <div class="camera-video">
+      <video id="cameraFeed" autoplay playsinline muted></video>
+      <canvas id="cameraCanvas" style="display:none"></canvas>
+    </div>
+    <div class="camera-controls">
+      <button class="btn-cam-close" onclick="closeCamera()">✕</button>
+      <button class="btn-capture" onclick="capturePhoto()">📸</button>
+      <button class="btn-cam-flip" onclick="flipCamera()">🔄</button>
+    </div>
+    <div class="camera-tip">📸 Capture &nbsp;•&nbsp; 🔄 Flip Camera &nbsp;•&nbsp; ✕ Close</div>
+  </div>
+
+  <!-- Sidebar overlay -->
+  <div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script type="module" src="firebase.js"></script>
+
+  <script>
+    /* ══════════════════════════════════════════════
+       INIT
+    ══════════════════════════════════════════════ */
+    function waitForFirebase() {
+      return new Promise(function (resolve) {
+        if (window._firebaseReady && typeof getCurrentUser === "function") { resolve(); return; }
+        var tries = 0;
+        var iv = setInterval(function () {
+          tries++;
+          if (window._firebaseReady && typeof getCurrentUser === "function") {
+            clearInterval(iv); resolve();
+          } else if (tries > 100) { clearInterval(iv); resolve(); }
+        }, 100);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await waitForFirebase();
+
+      const user = getCurrentUser();
+      if (!user) { window.location.href = 'login.html'; return; }
+      if (user.role === 'admin') { window.location.href = 'admin-dashboard.html'; return; }
+
+      const uid = user.userId || user.id;
+      const firstName = user.name.split(' ')[0];
+
+      document.getElementById('greetName').textContent = firstName;
+      document.getElementById('sidebarName').textContent = user.name;
+      document.getElementById('sidebarAva').textContent = initials(user.name);
+      document.getElementById('profileName').textContent = user.name;
+      document.getElementById('profileEmail').textContent = user.email;
+      document.getElementById('profileAva').textContent = initials(user.name);
+      document.getElementById('pfName').value = user.name;
+
+      document.getElementById('heroDate').textContent =
+        new Date().toLocaleDateString('en-PH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) +
+        ' | Barangay General Malvar';
+
+      updateStats(uid);
+      loadHomeAnnouncements();
+      loadAnnouncementsPage();
+      loadDirectory();
+      loadDocTable(uid);
+      loadPayTable(uid);
+      loadBlotTable(uid);
+    });
+
+    function initials(name) {
+      return (name || 'U').split(' ').map(n => n[0]).join('').toUpperCase();
+    }
+
+    /* ══════════════════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════════════════ */
+    function showSection(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + name).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        document.querySelectorAll('.nav-item').forEach(b => {
+          if (b.textContent.toLowerCase().includes(name.toLowerCase().slice(0, 5)))
+            b.classList.add('active');
+        });
+      }
+      closeSidebar();
+      setBottomNav(name);
+    }
+
+    function setBottomNav(name) {
+      document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+      const el = document.getElementById('bn-' + name);
+      if (el) el.classList.add('active');
+    }
+
+    /* ══════════════════════════════════════════════
+       SIDEBAR
+    ══════════════════════════════════════════════ */
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.contains('open') ? closeSidebar() : openSidebar();
+    }
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('show');
+      document.getElementById('hamburger').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+      const h = document.getElementById('hamburger');
+      if (h) h.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ══════════════════════════════════════════════
+       TOAST
+    ══════════════════════════════════════════════ */
+    function toast(msg, type = 'info') {
+      const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      const t = document.getElementById('toast');
+      t.innerHTML = `<span>${icons[type] || 'ℹ️'}</span> ${msg}`;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    /* ══════════════════════════════════════════════
+       STATS
+    ══════════════════════════════════════════════ */
+    async function updateStats(userId) {
+      try {
+        const [docs, anns] = await Promise.all([
+          getDocuments(userId),
+          getAnnouncements()
+        ]);
+        document.getElementById('statRequests').textContent = docs.length;
+        document.getElementById('statCompleted').textContent = docs.filter(d => d.status === 'completed').length;
+        document.getElementById('statPending').textContent = docs.filter(d => d.status === 'pending' || d.status === 'processing').length;
+        const active = anns.filter(a => a.status === 'active').length;
+        document.getElementById('statAnn').textContent = active;
+        document.getElementById('ann-badge').textContent = active;
+      } catch (e) { console.error('Stats error:', e); }
+    }
+
+    /* ══════════════════════════════════════════════
+       ANNOUNCEMENTS
+    ══════════════════════════════════════════════ */
+    async function loadHomeAnnouncements() {
+      try {
+        const anns = (await getAnnouncements()).filter(a => a.status === 'active').slice(0, 3);
+        const el = document.getElementById('homeAnnList');
+        if (!anns.length) {
+          el.innerHTML = '<div class="empty"><span class="empty-icon">📢</span>No announcements yet.</div>';
+          return;
+        }
+        el.innerHTML = anns.map(a => `
+      <div class="ann-item" onclick="showSection('announcements',null)">
+        <div class="ann-dot">${a.category === 'health' ? '🏥' : a.category === 'urgent' ? '🚨' : '📢'}</div>
+        <div class="ann-body">
+          <div class="ann-title">${a.title}</div>
+          <div class="ann-desc">${(a.content || '').substring(0, 90)}...</div>
+          <span class="ann-date">📅 ${a.createdAt?.toDate ? a.createdAt.toDate().toLocaleDateString('en-PH') : '—'}</span>
+        </div>
+      </div>`).join('');
+      } catch (e) { console.error('Home announcements error:', e); }
+    }
+
+    async function loadAnnouncementsPage() {
+      try {
+        const anns = (await getAnnouncements()).filter(a => a.status === 'active');
+        const grid = document.getElementById('annFullGrid');
+        if (!anns.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:50px;">No announcements at this time.</div>';
+          return;
+        }
+        grid.innerHTML = anns.map(a => `
+      <div class="ann-full-card">
+        <span class="ann-cat ${a.category || 'general'}">${a.category === 'health' ? '🏥 Health' :
+            a.category === 'urgent' ? '🚨 Urgent' :
+              a.category === 'event' ? '🎉 Event' : '📢 General'
+          }</span>
+        <div class="ann-full-title">${a.title}</div>
+        <div class="ann-full-body">${a.content || ''}</div>
+        <span class="ann-full-date">📅 Posted: ${a.createdAt?.toDate ? a.createdAt.toDate().toLocaleDateString('en-PH', { month: 'long', day: 'numeric', year: 'numeric' }) : '—'
+          }</span>
+      </div>`).join('');
+      } catch (e) { console.error('Announcements page error:', e); }
+    }
+
+    /* ══════════════════════════════════════════════
+       DIRECTORY (hardcoded per project)
+    ══════════════════════════════════════════════ */
+    const OFFICIALS = [
+      { name: 'John Paul Ramilla', pos: 'Punong Barangay', num: '0993-641-8905' },
+      { name: 'Abbygel Ramas', pos: 'Barangay Secretary', num: '0956-889-3415' },
+      { name: 'Rafayla Demerin', pos: 'Barangay Treasurer', num: '0910-964-3932' },
+      { name: 'Lee Alolod', pos: 'Kagawad', num: '0976-421-4780' },
+      { name: 'Renjay Lopez', pos: 'Kagawad', num: '0981-244-5963' },
+      { name: 'Jade Samillano', pos: 'Kagawad', num: '0951-608-4129' },
+    ];
+
+    function loadDirectory() {
+      document.getElementById('dirList').innerHTML = OFFICIALS.map(o => `
+    <div class="dir-item">
+      <div class="dir-ava">${initials(o.name)}</div>
+      <div class="dir-info">
+        <div class="dir-name">${o.name}</div>
+        <div class="dir-pos">${o.pos}</div>
+        <div class="dir-num">${o.num}</div>
+      </div>
+      <a href="tel:${o.num.replace(/-/g, '')}" class="btn-call">📞 Call</a>
+    </div>`).join('');
+    }
+
+    /* ══════════════════════════════════════════════
+       DOCUMENTS
+    ══════════════════════════════════════════════ */
+    function selectDoc(type) {
+      document.getElementById('docForm').style.display = 'block';
+      document.getElementById('docType').value = type;
+      document.querySelectorAll('.doc-type-card').forEach(c => {
+        c.classList.toggle('selected', c.querySelector('.doc-type-name').textContent === type);
+      });
+      document.getElementById('docForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleDocForm() {
+      const f = document.getElementById('docForm');
+      f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function submitDocRequest() {
+      const type = document.getElementById('docType').value;
+      const purpose = document.getElementById('docPurpose').value.trim();
+      if (!type || !purpose) { toast('Please fill in all required fields', 'error'); return; }
+      const user = getCurrentUser();
+      await createDocumentRequest({
+        userId: user.userId || user.id,
+        residentId: user.userId || user.id,
+        residentName: user.name,
+        documentType: type,
+        purpose,
+        copies: document.getElementById('docCopies').value,
+        notes: document.getElementById('docNotes').value,
+        status: 'pending',
+      });
+      toast('Document request submitted! ✅', 'success');
+      document.getElementById('docForm').style.display = 'none';
+      ['docType', 'docPurpose', 'docNotes'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('docCopies').value = '1';
+      const uid = (getCurrentUser().userId || getCurrentUser().id);
+      loadDocTable(uid);
+      updateStats(uid);
+    }
+
+    async function loadDocTable(userId) {
+      const docs = await getDocuments(userId);
+      const tbody = document.getElementById('docTableBody');
+      if (!docs.length) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><span class="empty-icon">📭</span>No requests yet. Click "New Request" to start.</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = [...docs]
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
+        .map(d => `
+      <tr>
+        <td style="font-size:0.7rem;color:var(--text3)">${d.requestId || d.id?.slice(0, 12) || '—'}</td>
+        <td>${d.documentType || '—'}</td>
+        <td>${d.purpose || 'N/A'}</td>
+        <td>${d.createdAt?.toDate ? d.createdAt.toDate().toLocaleDateString('en-PH') : '—'}</td>
+        <td><span class="badge ${d.status || 'pending'}">${(d.status || 'pending').toUpperCase()}</span></td>
+        <td>${d.status === 'pending'
+            ? `<button style="background:var(--red-dim);color:var(--red);border:1px solid rgba(245,54,92,0.2);padding:4px 10px;border-radius:6px;font-size:0.72rem;cursor:pointer;" onclick="cancelDoc('${d.id}')">Cancel</button>`
+            : '—'}</td>
+      </tr>`).join('');
+    }
+
+    async function cancelDoc(id) {
+      if (!confirm('Cancel this request?')) return;
+      await updateDocumentStatus(id, 'cancelled');
+      const user = getCurrentUser();
+      const uid = user.userId || user.id;
+      loadDocTable(uid);
+      updateStats(uid);
+      toast('Request cancelled', 'info');
+    }
+
+    /* ══════════════════════════════════════════════
+       PAYMENTS
+    ══════════════════════════════════════════════ */
+    let currentPayMethod = 'gcash';
+
+    function selectPayMethod(m) {
+      currentPayMethod = m;
+      document.querySelectorAll('.pay-method').forEach(el => el.classList.remove('active'));
+      document.getElementById('pm-' + m).classList.add('active');
+      document.getElementById('gcashInfo').style.display = m === 'gcash' ? 'block' : 'none';
+    }
+
+    function selectPayCat(type, label, amount) {
+      document.getElementById('payFor').value = label;
+      document.getElementById('payAmount').value = amount;
+      document.getElementById('payMethod').value = currentPayMethod.toUpperCase();
+      document.getElementById('payForm').style.display = 'block';
+      document.getElementById('payForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closePayForm() {
+      document.getElementById('payForm').style.display = 'none';
+    }
+
+    async function submitPayment() {
+      const payFor = document.getElementById('payFor').value;
+      const amount = document.getElementById('payAmount').value;
+      const ref = document.getElementById('payRef').value.trim();
+      if (!payFor || !amount || !ref) { toast('Please fill in all required fields', 'error'); return; }
+      const user = getCurrentUser();
+      await createPayment({
+        userId: user.userId || user.id,
+        userName: user.name,
+        type: payFor,
+        amount,
+        method: currentPayMethod.toUpperCase(),
+        reference: ref,
+        status: 'pending',
+      });
+      closePayForm();
+      document.getElementById('payRef').value = '';
+      const uid = user.userId || user.id;
+      loadPayTable(uid);
+      toast('Payment submitted for verification! We will confirm within 24 hours.', 'success');
+    }
+
+    async function loadPayTable(userId) {
+      const payments = await getPayments(userId);
+      const tbody = document.getElementById('payTableBody');
+      if (!payments.length) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><span class="empty-icon">💳</span>No payment history yet.</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = [...payments]
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
+        .map(p => `
+      <tr>
+        <td style="font-size:0.7rem;color:var(--text3)">${p.id?.slice(0, 12) || '—'}</td>
+        <td>${p.type || '—'}</td>
+        <td style="color:var(--green);font-weight:700;">₱${parseFloat(p.amount || 0).toLocaleString()}</td>
+        <td>${p.method || '—'}</td>
+        <td>${p.createdAt?.toDate ? p.createdAt.toDate().toLocaleDateString('en-PH') : '—'}</td>
+        <td><span class="badge ${p.status || 'pending'}">${(p.status || 'pending').toUpperCase()}</span></td>
+      </tr>`).join('');
+    }
+
+    /* ══════════════════════════════════════════════
+       BLOTTER
+    ══════════════════════════════════════════════ */
+    async function submitBlotter() {
+      const title = document.getElementById('blotTitle').value.trim();
+      const loc = document.getElementById('blotLocation').value.trim();
+      const desc = document.getElementById('blotDesc').value.trim();
+      if (!title || !loc || !desc) { toast('Please fill in all required fields', 'error'); return; }
+      const user = getCurrentUser();
+      const photoCount = blotPhotos.length;
+      await createBlotterReport({
+        userId: user.userId || user.id,
+        reporterId: user.userId || user.id,
+        reporterName: user.name,
+        title,
+        type: document.getElementById('blotType').value,
+        location: loc,
+        date: document.getElementById('blotDate').value,
+        description: desc,
+        photos: [...blotPhotos],
+        photoCount,
+        status: 'pending',
+      });
+      ['blotTitle', 'blotLocation', 'blotDesc', 'blotDate'].forEach(id => document.getElementById(id).value = '');
+      blotPhotos = [];
+      updatePhotoPreviews();
+      const uid = user.userId || user.id;
+      loadBlotTable(uid);
+      toast('Blotter report submitted!' + (photoCount ? ` 📸 ${photoCount} photo(s) attached.` : ''), 'success');
+    }
+
+    async function loadBlotTable(userId) {
+      const blots = await getBlotters(userId);
+      const tbody = document.getElementById('blotTableBody');
+      if (!blots.length) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><span class="empty-icon">📋</span>No blotter reports filed yet.</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = [...blots]
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
+        .map(b => `
+      <tr>
+        <td style="font-size:0.7rem;color:var(--text3)">${b.blotterId || b.id?.slice(0, 12) || '—'}</td>
+        <td>${b.title || '—'}</td>
+        <td>${b.type || '—'}</td>
+        <td>${b.createdAt?.toDate ? b.createdAt.toDate().toLocaleDateString('en-PH') : '—'}</td>
+        <td><span class="badge ${(b.status || 'pending').replace(/ /g, '-')}">${(b.status || 'pending').toUpperCase()}</span></td>
+        <td>${b.photoCount ? `<span style="color:var(--blue2);font-size:0.78rem;">📸 ${b.photoCount}</span>` : '—'}</td>
+      </tr>`).join('');
+    }
+
+    /* ══════════════════════════════════════════════
+       PROFILE
+    ══════════════════════════════════════════════ */
+    async function updateProfile() {
+      const user = getCurrentUser();
+      const updates = {
+        name: document.getElementById('pfName').value.trim(),
+        phone: document.getElementById('pfPhone').value.trim(),
+        address: document.getElementById('pfAddress').value.trim(),
+      };
+      if (!updates.name) { toast('Name is required', 'error'); return; }
+      await updateDataItem('users', user.userId || user.id, updates);
+      document.getElementById('profileName').textContent = updates.name;
+      document.getElementById('greetName').textContent = updates.name.split(' ')[0];
+      document.getElementById('sidebarName').textContent = updates.name;
+      const ini = initials(updates.name);
+      document.getElementById('profileAva').textContent = ini;
+      document.getElementById('sidebarAva').textContent = ini;
+      toast('Profile updated successfully!', 'success');
+    }
+
+    async function changePass() {
+      const cur = document.getElementById('pfCurPass').value;
+      const nw = document.getElementById('pfNewPass').value;
+      const con = document.getElementById('pfConPass').value;
+      if (!cur || !nw || !con) { toast('Please fill in all fields', 'error'); return; }
+      if (nw !== con) { toast('New passwords do not match', 'error'); return; }
+      if (nw.length < 6) { toast('Password must be at least 6 characters', 'error'); return; }
+      const user = getCurrentUser();
+      await updateDataItem('users', user.userId || user.id, { password: nw });
+      ['pfCurPass', 'pfNewPass', 'pfConPass'].forEach(id => document.getElementById(id).value = '');
+      toast('Password changed successfully!', 'success');
+    }
+
+    /* ══════════════════════════════════════════════
+       CAMERA & PHOTOS
+    ══════════════════════════════════════════════ */
+    let blotPhotos = [];
+    let cameraStream = null;
+    let facingMode = 'environment';
+
+    function openCamera() {
+      document.getElementById('cameraModal').classList.add('open');
+      startCamera();
+    }
+
+    async function startCamera() {
+      if (cameraStream) cameraStream.getTracks().forEach(t => t.stop());
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        document.getElementById('cameraFeed').srcObject = cameraStream;
+      } catch (err) {
+        closeCamera();
+        if (err.name === 'NotAllowedError')
+          toast('Camera permission denied. Allow camera access in your browser settings.', 'error');
+        else if (err.name === 'NotFoundError')
+          toast('No camera found on this device.', 'error');
+        else
+          toast('Could not access camera: ' + err.message, 'error');
+      }
+    }
+
+    function flipCamera() {
+      facingMode = facingMode === 'environment' ? 'user' : 'environment';
+      startCamera();
+    }
+
+    function capturePhoto() {
+      if (blotPhotos.length >= 5) { toast('Maximum 5 photos allowed', 'error'); return; }
+      const video = document.getElementById('cameraFeed');
+      const canvas = document.getElementById('cameraCanvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      blotPhotos.push(canvas.toDataURL('image/jpeg', 0.8));
+      updatePhotoPreviews();
+      closeCamera();
+      toast('Photo captured! 📸', 'success');
+    }
+
+    function closeCamera() {
+      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+      document.getElementById('cameraModal').classList.remove('open');
+      document.getElementById('cameraFeed').srcObject = null;
+    }
+
+    function handleFileSelect(e) {
+      const files = Array.from(e.target.files);
+      const remaining = 5 - blotPhotos.length;
+      if (!remaining) { toast('Maximum 5 photos allowed', 'error'); return; }
+      files.slice(0, remaining).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = ev => { blotPhotos.push(ev.target.result); updatePhotoPreviews(); };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('blotDropZone').classList.add('drag-over');
+    }
+    function handleDragLeave() {
+      document.getElementById('blotDropZone').classList.remove('drag-over');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('blotDropZone').classList.remove('drag-over');
+      const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+      const remaining = 5 - blotPhotos.length;
+      files.slice(0, remaining).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => { blotPhotos.push(ev.target.result); updatePhotoPreviews(); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removePhoto(idx) {
+      blotPhotos.splice(idx, 1);
+      updatePhotoPreviews();
+    }
+
+    function updatePhotoPreviews() {
+      const container = document.getElementById('blotPreviews');
+      const badge = document.getElementById('photoCountBadge');
+      const countEl = document.getElementById('photoCount');
+      if (!blotPhotos.length) {
+        container.innerHTML = '';
+        badge.style.display = 'none';
+        return;
+      }
+      container.innerHTML = blotPhotos.map((src, i) => `
+    <div class="photo-thumb">
+      <img src="${src}" alt="Photo ${i + 1}">
+      <button class="photo-thumb-remove" onclick="removePhoto(${i})">×</button>
+    </div>`).join('');
+      countEl.textContent = blotPhotos.length;
+      badge.style.display = 'inline-flex';
+    }
+  </script>
+</body>
+
+</html>
