@@ -1,39 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DigiBaryo - Blotter Reports</title>
   <link rel="stylesheet" href="style.css">
-</head>
+  <style>
+    /* ── Urgency alert banner ── */
+    .urgent-banner {
+      display:none;
+      background:linear-gradient(135deg,rgba(245,54,92,0.15),rgba(245,54,92,0.05));
+      border:1px solid rgba(245,54,92,0.4);
+      border-left:4px solid #f5365c;
+      border-radius:12px;
+      padding:16px 20px;
+      margin-bottom:20px;
+      animation:pulse-border 2s infinite;
+    }
+    @keyframes pulse-border {
+      0%,100% { border-left-color:#f5365c; }
+      50%      { border-left-color:#ff6b8a; }
+    }
+    .urgent-banner.show { display:flex; align-items:flex-start; gap:14px; }
+    .urgent-icon { font-size:1.8rem; flex-shrink:0; margin-top:2px; }
+    .urgent-body { flex:1; }
+    .urgent-title {
+      font-size:0.92rem; font-weight:700; color:#f5365c;
+      margin-bottom:4px; display:flex; align-items:center; gap:8px;
+    }
+    .urgent-count {
+      background:#f5365c; color:white;
+      font-size:0.65rem; font-weight:800;
+      padding:2px 7px; border-radius:99px;
+    }
+    .urgent-desc { font-size:0.78rem; color:var(--text-muted,#7a90b8); line-height:1.5; }
+    .urgent-list { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+    .urgent-chip {
+      background:rgba(245,54,92,0.1); border:1px solid rgba(245,54,92,0.25);
+      border-radius:99px; padding:3px 10px; font-size:0.72rem;
+      color:#f5365c; font-weight:600; cursor:pointer;
+    }
+    .urgent-chip:hover { background:rgba(245,54,92,0.2); }
 
+    /* ── Row urgency styles ── */
+    tr.overdue td { background:rgba(245,54,92,0.04) !important; }
+    tr.warning-4d td { background:rgba(245,166,35,0.04) !important; }
+
+    /* ── Timestamp pill ── */
+    .ts-pill {
+      display:inline-flex; align-items:center; gap:4px;
+      font-size:0.7rem; font-weight:600;
+      padding:2px 8px; border-radius:99px;
+      white-space:nowrap;
+    }
+    .ts-pill.overdue  { background:rgba(245,54,92,0.12); color:#f5365c; border:1px solid rgba(245,54,92,0.25); }
+    .ts-pill.warning  { background:rgba(245,166,35,0.12); color:#f5a623; border:1px solid rgba(245,166,35,0.25); }
+    .ts-pill.safe     { background:rgba(14,207,124,0.1);  color:#0ecf7c; border:1px solid rgba(14,207,124,0.2); }
+    .ts-pill.resolved { background:rgba(100,100,120,0.1); color:var(--text-muted,#7a90b8); border:1px solid rgba(255,255,255,0.06); }
+
+    /* ── Overdue filter tab ── */
+    .filter-tabs {
+      display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;
+    }
+    .filter-tab {
+      padding:6px 14px; border-radius:99px; font-size:0.76rem;
+      font-weight:600; cursor:pointer; border:1px solid var(--border,rgba(255,255,255,0.1));
+      background:var(--surface,#152440); color:var(--text-muted,#7a90b8);
+      transition:all 0.18s; font-family:inherit;
+    }
+    .filter-tab:hover { border-color:var(--border2,rgba(255,255,255,0.15)); color:var(--text,#eef2ff); }
+    .filter-tab.active { background:rgba(245,54,92,0.12); border-color:rgba(245,54,92,0.35); color:#f5365c; }
+    .filter-tab.active.warning { background:rgba(245,166,35,0.12); border-color:rgba(245,166,35,0.3); color:#f5a623; }
+    .filter-tab.active.all { background:rgba(29,110,245,0.12); border-color:rgba(29,110,245,0.3); color:#3b82f6; }
+
+    /* ── Extra stat card for overdue ── */
+    .stat-item.danger .stat-number { color:#f5365c !important; }
+    .stat-item.danger { border-color:rgba(245,54,92,0.25) !important; }
+  </style>
+</head>
 <body>
   <div class="dashboard">
     <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
     <div class="sidebar">
       <div class="sidebar-header">
         <div class="logo-container">
           <img src="logo.png" alt="DigiBaryo Logo" class="sidebar-logo">
-          <div>
-            <h2>DigiBaryo</h2>
-            <p class="subtitle">Community System v1.0</p>
-          </div>
+          <div><h2>DigiBaryo</h2><p class="subtitle">Community System v1.0</p></div>
         </div>
       </div>
       <nav class="sidebar-nav">
-        <div class="nav-section"><span class="section-label">MAIN</span><a href="admin-dashboard.html">📊 Dashboard</a>
+        <div class="nav-section"><span class="section-label">MAIN</span><a href="admin-dashboard.html">📊 Dashboard</a></div>
+        <div class="nav-section"><span class="section-label">MANAGEMENT</span><a href="residents.html">👥 Residents</a><a href="officials.html">👔 Officials & Staff</a></div>
+        <div class="nav-section"><span class="section-label">SERVICES</span>
+          <a href="documents.html">📋 Document Requests</a>
+          <a href="blotter.html" class="active">🚨 Blotter Reports</a>
+          <a href="announcements.html">📢 Announcements</a>
+          <a href="payments.html">💳 Payments</a>
         </div>
-        <div class="nav-section"><span class="section-label">MANAGEMENT</span><a href="residents.html">👥
-            Residents</a><a href="officials.html">👔 Officials & Staff</a></div>
-        <div class="nav-section"><span class="section-label">SERVICES</span><a href="documents.html">📋 Document
-            Requests</a><a href="blotter.html" class="active">🚨 Blotter Reports</a><a href="announcements.html">📢
-            Announcements</a><a href="payments.html">💳 Payments</a></div>
-        <div class="nav-section"><span class="section-label">SYSTEM</span><a href="users.html">👤 User Management</a>
-        </div>
+        <div class="nav-section"><span class="section-label">SYSTEM</span><a href="users.html">👤 User Management</a></div>
       </nav>
       <div class="sidebar-footer">
         <div class="user-card">
@@ -46,6 +114,7 @@
         <button class="logout-btn" onclick="logoutUser()">🚪 Sign Out</button>
       </div>
     </div>
+
     <div class="main-content">
 
       <div class="page-header">
@@ -54,20 +123,47 @@
           <p>Manage barangay blotter reports and incident tracking</p>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
-        <div class="stat-item"><span class="stat-number" id="blot-pending">—</span><span
-            class="stat-label">Pending</span></div>
-        <div class="stat-item"><span class="stat-number" id="blot-investigation">—</span><span class="stat-label">Under
-            Investigation</span></div>
-        <div class="stat-item"><span class="stat-number" id="blot-mediation">—</span><span class="stat-label">For
-            Mediation</span></div>
-        <div class="stat-item"><span class="stat-number" id="blot-resolved">—</span><span
-            class="stat-label">Resolved</span></div>
+
+      <!-- ── URGENT ALERT BANNER ── -->
+      <div class="urgent-banner" id="urgentBanner">
+        <div class="urgent-icon">🚨</div>
+        <div class="urgent-body">
+          <div class="urgent-title">
+            Action Required — Overdue Blotter Reports
+            <span class="urgent-count" id="urgentCount">0</span>
+          </div>
+          <div class="urgent-desc">
+            The following reports have been <strong>unresolved for more than 5 days</strong>
+            and require immediate attention from the LGU.
+          </div>
+          <div class="urgent-list" id="urgentList"></div>
+        </div>
       </div>
+
+      <!-- ── STATS ── -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;">
+        <div class="stat-item"><span class="stat-number" id="blot-pending">—</span><span class="stat-label">Pending</span></div>
+        <div class="stat-item"><span class="stat-number" id="blot-investigation">—</span><span class="stat-label">Under Investigation</span></div>
+        <div class="stat-item"><span class="stat-number" id="blot-mediation">—</span><span class="stat-label">For Mediation</span></div>
+        <div class="stat-item"><span class="stat-number" id="blot-resolved">—</span><span class="stat-label">Resolved</span></div>
+        <div class="stat-item danger" style="border:1px solid rgba(245,54,92,0.25);">
+          <span class="stat-number" id="blot-overdue" style="color:#f5365c;">—</span>
+          <span class="stat-label">⏰ Overdue (5d+)</span>
+        </div>
+      </div>
+
+      <!-- ── FILTER TABS ── -->
+      <div class="filter-tabs">
+        <button class="filter-tab active all" onclick="setFilterTab('all',this)">📋 All Reports</button>
+        <button class="filter-tab"            onclick="setFilterTab('overdue',this)">🔴 Overdue (5d+)</button>
+        <button class="filter-tab"            onclick="setFilterTab('warning',this)">🟡 Expiring Soon (4d)</button>
+        <button class="filter-tab"            onclick="setFilterTab('active',this)">⏳ Active Only</button>
+      </div>
+
+      <!-- ── SEARCH & FILTER ── -->
       <div class="filters-section">
         <div class="search-box">
-          <input type="text" id="blotSearch" placeholder="Search blotter reports..." class="search-input"
-            oninput="filterBlots()">
+          <input type="text" id="blotSearch" placeholder="Search blotter reports..." class="search-input" oninput="filterBlots()">
           <button class="search-btn">🔍</button>
         </div>
         <div class="filter-options">
@@ -81,6 +177,8 @@
           </select>
         </div>
       </div>
+
+      <!-- ── TABLE ── -->
       <div class="table-container">
         <table class="data-table">
           <thead>
@@ -89,31 +187,32 @@
               <th>TITLE</th>
               <th>TYPE</th>
               <th>REPORTER</th>
-              <th>DATE</th>
+              <th>DATE FILED</th>
+              <th>⏰ TIME ELAPSED</th>
               <th>STATUS</th>
               <th>UPDATE</th>
               <th>PRINT</th>
             </tr>
           </thead>
           <tbody id="blotBody">
-            <tr>
-              <td colspan="7" style="text-align:center;padding:30px;color:var(--text-muted);">⏳ Loading...</td>
-            </tr>
+            <tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text-muted);">⏳ Loading...</td></tr>
           </tbody>
         </table>
       </div>
+
     </div>
   </div>
 
   <nav class="mobile-bottom-nav">
     <div class="nav-items">
       <a href="admin-dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
-      <a href="residents.html" class="nav-item"><span class="icon">👥</span>Residents</a>
-      <a href="documents.html" class="nav-item"><span class="icon">📋</span>Docs</a>
-      <a href="blotter.html" class="nav-item"><span class="icon">🚨</span>Blotter</a>
-      <a href="announcements.html" class="nav-item"><span class="icon">📢</span>News</a>
+      <a href="residents.html"       class="nav-item"><span class="icon">👥</span>Residents</a>
+      <a href="documents.html"       class="nav-item"><span class="icon">📋</span>Docs</a>
+      <a href="blotter.html"         class="nav-item active"><span class="icon">🚨</span>Blotter</a>
+      <a href="announcements.html"   class="nav-item"><span class="icon">📢</span>News</a>
     </div>
   </nav>
+
   <script>
     function toggleSidebar() {
       document.querySelector(".sidebar").classList.contains("open") ? closeSidebar() : openSidebar();
@@ -130,19 +229,21 @@
       document.getElementById("menuBtn").classList.remove("open");
       document.body.style.overflow = "";
     }
-    document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll(".sidebar-nav a").forEach(function (a) {
-        a.addEventListener("click", function () { if (window.innerWidth <= 768) closeSidebar(); });
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll(".sidebar-nav a").forEach(function(a) {
+        a.addEventListener("click", function() { if (window.innerWidth <= 768) closeSidebar(); });
       });
     });
   </script>
+
   <script type="module" src="firebase.js"></script>
+
   <script>
-    // Poll until firebase.js globals are ready (more reliable than event-based)
+    /* ── Firebase ready ── */
     function waitForFirebase(cb) {
       if (window._firebaseReady && typeof getCurrentUser === "function") { cb(); return; }
       var tries = 0;
-      var iv = setInterval(function () {
+      var iv = setInterval(function() {
         tries++;
         if (window._firebaseReady && typeof getCurrentUser === "function") {
           clearInterval(iv); cb();
@@ -152,73 +253,216 @@
         }
       }, 100);
     }
-    waitForFirebase(function () {
+
+    waitForFirebase(function() {
       var user = getCurrentUser();
       if (!user) { window.location.href = "login.html"; return; }
       if (user.role !== "admin") { window.location.href = "user-dashboard.html"; return; }
       document.getElementById("sidebarName").textContent = user.name;
       document.getElementById("sidebarAvatar").textContent =
-        user.name.split(" ").map(function (n) { return n[0]; }).join("").toUpperCase();
-      if (typeof pageInit === "function") pageInit();
+        user.name.split(" ").map(function(n){ return n[0]; }).join("").toUpperCase();
+      pageInit();
     });
   </script>
+
   <script>
+    var allBlots     = [];
+    var currentTab   = "all";
+    var OVERDUE_DAYS = 5;   // days threshold
+    var WARN_DAYS    = 4;   // warning threshold (1 day before overdue)
 
-    var allBlots = [];
+    /* ── Active statuses (non-resolved) ── */
+    var ACTIVE_STATUSES = ["pending", "under investigation", "for mediation"];
 
-    function pageInit() { loadBlots(); }
-
-    async function loadBlots() {
-      allBlots = await getBlotters();
-      document.getElementById("blot-pending").textContent = allBlots.filter(function (b) { return b.status === "pending"; }).length;
-      document.getElementById("blot-investigation").textContent = allBlots.filter(function (b) { return b.status === "under investigation"; }).length;
-      document.getElementById("blot-mediation").textContent = allBlots.filter(function (b) { return b.status === "for mediation"; }).length;
-      document.getElementById("blot-resolved").textContent = allBlots.filter(function (b) { return b.status === "resolved"; }).length;
-      renderBlots(allBlots);
+    function pageInit() {
+      loadBlots();
+      // Re-check timestamps every minute (live countdown)
+      setInterval(function() {
+        if (allBlots.length) renderBlots(getFilteredData());
+      }, 60000);
     }
 
+    /* ── Timestamp helpers ── */
+    function getDaysElapsed(b) {
+      if (!b.createdAt || !b.createdAt.toDate) return null;
+      var filed = b.createdAt.toDate();
+      var now   = new Date();
+      return (now - filed) / (1000 * 60 * 60 * 24); // days as float
+    }
+
+    function isActive(b) {
+      return ACTIVE_STATUSES.indexOf(b.status || "pending") >= 0;
+    }
+
+    function isOverdue(b) {
+      if (!isActive(b)) return false;
+      var days = getDaysElapsed(b);
+      return days !== null && days >= OVERDUE_DAYS;
+    }
+
+    function isWarning(b) {
+      if (!isActive(b)) return false;
+      var days = getDaysElapsed(b);
+      return days !== null && days >= WARN_DAYS && days < OVERDUE_DAYS;
+    }
+
+    function formatElapsed(b) {
+      var days = getDaysElapsed(b);
+      if (days === null) return { label: "—", cls: "resolved" };
+
+      var resolved = !isActive(b);
+
+      if (resolved) {
+        if (days < 1)       return { label: "Resolved today",   cls: "resolved" };
+        var d = Math.floor(days);
+        return { label: "Resolved after " + d + "d", cls: "resolved" };
+      }
+
+      // Active report
+      if (days < 1) {
+        var hrs = Math.floor(days * 24);
+        return { label: "🟢 " + hrs + "h ago",        cls: "safe" };
+      }
+      var d = Math.floor(days);
+      var hrs2 = Math.floor((days - d) * 24);
+
+      if (days >= OVERDUE_DAYS) {
+        return { label: "🔴 " + d + "d " + hrs2 + "h — OVERDUE!", cls: "overdue" };
+      }
+      if (days >= WARN_DAYS) {
+        var rem = OVERDUE_DAYS - days;
+        var remH = Math.floor(rem * 24);
+        return { label: "🟡 " + d + "d " + hrs2 + "h — " + remH + "h left", cls: "warning" };
+      }
+      return { label: "🟢 " + d + "d " + hrs2 + "h",  cls: "safe" };
+    }
+
+    /* ── Load ── */
+    async function loadBlots() {
+      allBlots = await getBlotters();
+
+      // Stats
+      var overdue = allBlots.filter(isOverdue);
+      document.getElementById("blot-pending").textContent       = allBlots.filter(function(b){ return b.status === "pending"; }).length;
+      document.getElementById("blot-investigation").textContent = allBlots.filter(function(b){ return b.status === "under investigation"; }).length;
+      document.getElementById("blot-mediation").textContent     = allBlots.filter(function(b){ return b.status === "for mediation"; }).length;
+      document.getElementById("blot-resolved").textContent      = allBlots.filter(function(b){ return b.status === "resolved"; }).length;
+      document.getElementById("blot-overdue").textContent       = overdue.length;
+
+      // Urgent banner
+      buildUrgentBanner(overdue);
+
+      renderBlots(getFilteredData());
+    }
+
+    /* ── Urgent banner ── */
+    function buildUrgentBanner(overdue) {
+      var banner = document.getElementById("urgentBanner");
+      if (!overdue.length) { banner.classList.remove("show"); return; }
+
+      document.getElementById("urgentCount").textContent = overdue.length;
+      var list = document.getElementById("urgentList");
+      list.innerHTML = overdue.map(function(b) {
+        var days = Math.floor(getDaysElapsed(b));
+        return "<span class='urgent-chip' onclick=\"scrollToBlot('" + b.id + "')\">" +
+          "🚨 " + (b.title || b.id.slice(0,8)) + " (" + days + "d)" +
+          "</span>";
+      }).join("");
+
+      banner.classList.add("show");
+    }
+
+    function scrollToBlot(id) {
+      // Filter to show this specific blotter
+      var b = allBlots.find(function(x){ return x.id === id; });
+      if (b) {
+        document.getElementById("blotSearch").value = b.title || "";
+        filterBlots();
+        var row = document.getElementById("row-" + id);
+        if (row) row.scrollIntoView({ behavior:"smooth", block:"center" });
+      }
+    }
+
+    /* ── Tab filter ── */
+    function setFilterTab(tab, el) {
+      currentTab = tab;
+      document.querySelectorAll(".filter-tab").forEach(function(t) {
+        t.classList.remove("active","all","warning");
+      });
+      el.classList.add("active");
+      if (tab === "all")     el.classList.add("all");
+      if (tab === "warning") el.classList.add("warning");
+      renderBlots(getFilteredData());
+    }
+
+    function getFilteredData() {
+      var data = allBlots;
+      if (currentTab === "overdue")  data = data.filter(isOverdue);
+      if (currentTab === "warning")  data = data.filter(isWarning);
+      if (currentTab === "active")   data = data.filter(isActive);
+      return data;
+    }
+
+    /* ── Search & status filter ── */
+    function filterBlots() {
+      var q      = document.getElementById("blotSearch").value.toLowerCase();
+      var status = document.getElementById("blotFilterStatus").value;
+      var data   = getFilteredData().filter(function(b) {
+        return (!q      || (b.title||"").toLowerCase().includes(q) || (b.reporterName||"").toLowerCase().includes(q)) &&
+               (!status || b.status === status);
+      });
+      renderBlots(data);
+    }
+
+    /* ── Render table ── */
     function renderBlots(data) {
       var tbody = document.getElementById("blotBody");
       if (!data.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text-muted);">No blotter reports found</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text-muted);">No blotter reports found</td></tr>';
         return;
       }
-      var sorted = data.slice().sort(function (a, b) { return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0); });
+
+      var sorted = data.slice().sort(function(a,b) {
+        // Sort: overdue first, then by date desc
+        var aOver = isOverdue(a) ? 2 : isWarning(a) ? 1 : 0;
+        var bOver = isOverdue(b) ? 2 : isWarning(b) ? 1 : 0;
+        if (bOver !== aOver) return bOver - aOver;
+        return ((b.createdAt&&b.createdAt.seconds)||0) - ((a.createdAt&&a.createdAt.seconds)||0);
+      });
+
       var rows = "";
       for (var i = 0; i < sorted.length; i++) {
-        var b = sorted[i];
+        var b    = sorted[i];
         var date = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().toLocaleDateString("en-PH") : "—";
-        var st = b.status || "pending";
-        rows += "<tr>" +
-          "<td style='font-size:0.7rem;color:var(--text-muted)'>" + (b.blotterId || (b.id && b.id.slice(0, 10)) || "—") + "</td>" +
-          "<td>" + (b.title || "—") + "</td>" +
-          "<td>" + (b.type || "—") + "</td>" +
-          "<td>" + (b.reporterName || "—") + "</td>" +
+        var st   = b.status || "pending";
+        var ts   = formatElapsed(b);
+
+        // Row highlight class
+        var rowCls = isOverdue(b) ? "overdue" : isWarning(b) ? "warning-4d" : "";
+
+        rows += "<tr class='" + rowCls + "' id='row-" + b.id + "'>" +
+          "<td style='font-size:0.7rem;color:var(--text-muted)'>" + (b.blotterId||(b.id&&b.id.slice(0,10))||"—") + "</td>" +
+          "<td><strong>" + (b.title||"—") + "</strong></td>" +
+          "<td>" + (b.type||"—") + "</td>" +
+          "<td>" + (b.reporterName||"—") + "</td>" +
           "<td>" + date + "</td>" +
-          "<td><span class='status-badge " + st.replace(/ /g, "-") + "' style='white-space:nowrap'>● " + st + "</span></td>" +
+          "<td><span class='ts-pill " + ts.cls + "'>" + ts.label + "</span></td>" +
+          "<td><span class='status-badge " + st.replace(/ /g,"-") + "' style='white-space:nowrap'>● " + st + "</span></td>" +
           "<td><select onchange=\"updateBlotStatus('" + b.id + "',this.value)\" style='background:var(--surface);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>" +
-          "<option value=''>Change status</option>" +
-          "<option value='pending'>Pending</option>" +
-          "<option value='under investigation'>Under Investigation</option>" +
-          "<option value='for mediation'>For Mediation</option>" +
-          "<option value='resolved'>Resolved</option>" +
-          "<option value='dismissed'>Dismissed</option>" +
+            "<option value=''>Change status</option>" +
+            "<option value='pending'>Pending</option>" +
+            "<option value='under investigation'>Under Investigation</option>" +
+            "<option value='for mediation'>For Mediation</option>" +
+            "<option value='resolved'>Resolved</option>" +
+            "<option value='dismissed'>Dismissed</option>" +
           "</select></td>" +
-          "<td><button onclick=\"printBlotById('" + b.id + "')\" style='background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#3b82f6;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>🖨️ Print</button></td>" +
-          "</tr>";
+          "<td><button onclick=\"printBlotById('" + b.id + "')\" style='background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#3b82f6;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;'>🖨️</button></td>" +
+        "</tr>";
       }
       tbody.innerHTML = rows;
     }
 
-    function filterBlots() {
-      var q = document.getElementById("blotSearch").value.toLowerCase();
-      var status = document.getElementById("blotFilterStatus").value;
-      renderBlots(allBlots.filter(function (b) {
-        return (!q || (b.title || "").toLowerCase().includes(q) || (b.reporterName || "").toLowerCase().includes(q)) &&
-          (!status || b.status === status);
-      }));
-    }
-
+    /* ── Actions ── */
     async function updateBlotStatus(id, status) {
       if (!status) return;
       await updateBlotterStatus(id, status);
@@ -227,10 +471,9 @@
     }
 
     async function printBlotById(id) {
-      var b = allBlots.find(function (x) { return x.id === id; });
+      var b = allBlots.find(function(x){ return x.id === id; });
       if (b) printBlotter(b);
     }
   </script>
 </body>
-
 </html>
